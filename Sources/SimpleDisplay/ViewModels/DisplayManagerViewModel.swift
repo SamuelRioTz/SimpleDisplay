@@ -165,8 +165,21 @@ final class DisplayManagerViewModel {
         let persisted = statePersistence.loadAll()
         for orphan in displayService.fetchDisabledDisplays() where !shownIDs.contains(orphan.id) {
             if let uuid = orphan.uuid, shownUUIDs.contains(uuid) { continue }
-            let entry = persisted.first { $0.uuid == orphan.uuid } ?? persisted.first { $0.lastKnownID == orphan.id }
-            result.append(orphan.with(name: entry?.name ?? orphan.name, isVirtual: false))
+            // Give the row its persisted UUID when macOS withholds it, so that
+            // re-enabling clears the persisted disabled flag; otherwise the
+            // display is disabled again on the next wake or launch.
+            let uuid = OrphanIdentity.uuid(
+                forOrphanID: orphan.id,
+                liveUUID: orphan.uuid,
+                persisted: persisted.map {
+                    OrphanIdentity.Persisted(uuid: $0.uuid, lastKnownID: $0.lastKnownID, isDisabled: $0.isDisabled)
+                },
+                shownUUIDs: shownUUIDs
+            )
+            let entry = persisted.first { $0.uuid == uuid } ?? persisted.first { $0.lastKnownID == orphan.id }
+            result.append(
+                DisplayInfo.disabledPlaceholder(id: orphan.id, uuid: uuid, name: entry?.name ?? orphan.name)
+            )
         }
 
         displays = result
