@@ -15,7 +15,7 @@ final class URLCommandTests: XCTestCase {
         guard case .create(let req) = cmd else { return XCTFail() }
         XCTAssertEqual(req.width, 1920)
         XCTAssertEqual(req.height, 1080)
-        XCTAssertEqual(req.refreshRate, 60.0)
+        XCTAssertNil(req.refreshRate, "no refresh given: the app applies the default")
         XCTAssertFalse(req.hiDPI)
     }
 
@@ -129,6 +129,28 @@ final class URLCommandTests: XCTestCase {
         )
         let reparsed = try! parse(original.url.absoluteString)
         XCTAssertEqual(reparsed, original)
+    }
+
+    func testReconfigureWithoutRefreshKeepsRateUnset() {
+        // Omitting refresh must not reset a 120 Hz display to 60 Hz.
+        let cmd = try! parse("simpledisplay://reconfigure?id=7&width=1920&height=1080")
+        guard case .reconfigure(7, let req) = cmd else { return XCTFail("got \(cmd)") }
+        XCTAssertNil(req.refreshRate)
+    }
+
+    func testExplicit60HzSurvivesSerialization() {
+        // `simpledisplayctl reconfigure --refresh 60` must still ask for 60 Hz.
+        let original = URLCommand.reconfigure(
+            id: 7, request: VirtualDisplayRequest(width: 1920, height: 1080, refreshRate: 60)
+        )
+        XCTAssertTrue(original.url.absoluteString.contains("refresh=60"), original.url.absoluteString)
+        XCTAssertEqual(try! parse(original.url.absoluteString), original)
+    }
+
+    func testUnsetRefreshRoundTrips() {
+        let original = URLCommand.reconfigure(id: 7, request: VirtualDisplayRequest(width: 1920, height: 1080))
+        XCTAssertFalse(original.url.absoluteString.contains("refresh"), original.url.absoluteString)
+        XCTAssertEqual(try! parse(original.url.absoluteString), original)
     }
 
     // MARK: - Enable / disable / mirror

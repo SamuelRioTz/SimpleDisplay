@@ -11,7 +11,10 @@ public struct VirtualDisplayRequest: Equatable, Sendable {
     public var name: String
     public var width: Int
     public var height: Int
-    public var refreshRate: Double
+    /// Requested refresh rate in Hz. Nil when the caller did not ask for one:
+    /// `create` then uses `defaultRefreshRate`, and `reconfigure` keeps the
+    /// display's current rate instead of resetting it.
+    public var refreshRate: Double?
     public var hiDPI: Bool
 
     public static let minDimension = 100
@@ -27,7 +30,7 @@ public struct VirtualDisplayRequest: Equatable, Sendable {
     /// (pixel-clock bound), so 240 Hz is well within range and is the supported
     /// ceiling here.
     public static let maxRefreshRate = 240.0
-    /// Default when the caller does not ask for a specific rate.
+    /// Rate a new virtual display gets when the caller does not ask for one.
     public static let defaultRefreshRate = 60.0
     public static let maxNameLength = 64
 
@@ -35,7 +38,7 @@ public struct VirtualDisplayRequest: Equatable, Sendable {
         name: String = "Virtual Display",
         width: Int = 1920,
         height: Int = 1080,
-        refreshRate: Double = 60.0,   // see `defaultRefreshRate`
+        refreshRate: Double? = nil,
         hiDPI: Bool = false
     ) {
         self.name = name
