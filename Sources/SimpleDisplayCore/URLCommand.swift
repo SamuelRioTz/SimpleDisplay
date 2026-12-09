@@ -382,8 +382,10 @@ extension URLCommand {
         if r.name != VirtualDisplayRequest().name {
             items.append(URLQueryItem(name: "name", value: r.name))
         }
-        if r.refreshRate != VirtualDisplayRequest.defaultRefreshRate {
-            items.append(URLQueryItem(name: "refresh", value: String(r.refreshRate)))
+        // An explicit rate is always sent, 60 included: for `reconfigure`,
+        // omitting it means "keep the current rate".
+        if let rate = r.refreshRate {
+            items.append(URLQueryItem(name: "refresh", value: String(rate)))
         }
         if r.hiDPI {
             items.append(URLQueryItem(name: "hidpi", value: "true"))

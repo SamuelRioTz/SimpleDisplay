@@ -818,7 +818,7 @@ final class DisplayManagerViewModel {
                 name: request.name,
                 width: request.width,
                 height: request.height,
-                refreshRate: request.refreshRate,
+                refreshRate: request.refreshRate ?? VirtualDisplayRequest.defaultRefreshRate,
                 hiDPI: request.hiDPI
             )
             createVirtualDisplay()
