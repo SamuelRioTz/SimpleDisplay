@@ -106,9 +106,12 @@ dmg-only:
 	@# Mount under /Volumes (not a custom mountpoint): Finder only resolves items, and so
 	@# the background picture, on volumes it browses. The volume name may get a suffix
 	@# if another "$(APP_NAME)" volume is mounted, hence the lookup.
+	@# The Finder layout is skipped in CI: that DMG is only a build artifact (the one users
+	@# get is rebuilt by `make release` on a Mac with Finder), and Finder holding the volume can
+	@# keep it busy at detach time.
 	@MNT=$$(hdiutil attach /tmp/$(APP_NAME)_rw.dmg -noverify | grep -o '/Volumes/.*' | head -1); \
 	cp branding/assets/AppIcon.icns "$$MNT/.VolumeIcon.icns"; SetFile -a C "$$MNT" 2>/dev/null || true; \
-	osascript \
+	if [ -z "$$CI" ]; then osascript \
 		-e 'tell application "Finder"' \
 		-e "tell disk \"$$(basename "$$MNT")\"" \
 		-e 'open' \
@@ -129,7 +132,11 @@ dmg-only:
 		-e 'close' \
 		-e 'end tell' \
 		-e 'end tell' || echo "dmg: Finder layout not applied (no GUI session?)"; \
-	sync; sleep 1; hdiutil detach "$$MNT" -quiet
+	else echo "dmg: CI, Finder layout skipped"; fi; \
+	sync; sleep 1; \
+	for i in 1 2 3 4 5; do hdiutil detach "$$MNT" -quiet && break; \
+		echo "dmg: $$MNT busy, retrying detach ($$i/5)"; sleep 2; done; \
+	if [ -d "$$MNT" ]; then hdiutil detach "$$MNT" -force -quiet; fi
 	@hdiutil convert /tmp/$(APP_NAME)_rw.dmg -format UDZO -o $(DMG_NAME)
 	@rm -f /tmp/$(APP_NAME)_rw.dmg
 	@rm -rf $(DMG_STAGING)
