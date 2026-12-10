@@ -8,9 +8,11 @@ public enum URLCommand: Equatable, Sendable {
     case remove(RemoveTarget)
     case reconfigure(id: UInt32, request: VirtualDisplayRequest)
     /// Enable or disable an existing display (by id or name), idempotently.
-    /// `headless` applies to disable only: it confirms turning off the last
+    /// `headless` applies to disable only: it asks to turn off the last
     /// visible (physical) display up front, skipping the revert countdown the
-    /// app otherwise runs. Meant for scripted/remote use.
+    /// app otherwise runs. Because URL commands are unauthenticated, the app
+    /// honours `headless` only when the user has enabled the corresponding
+    /// automation setting; otherwise the countdown still runs.
     case setEnabled(target: RemoveTarget, enabled: Bool, headless: Bool)
     /// Mirror a display onto the main display, or stop mirroring it. A
     /// separate, reversible state from enable/disable.

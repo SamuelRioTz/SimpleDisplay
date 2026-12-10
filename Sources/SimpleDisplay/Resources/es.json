@@ -5,6 +5,8 @@
   "version_format": "Versión %@",
   "launch_at_login": "Iniciar con el sistema",
   "login_item_needs_approval": "Requiere aprobación en Ajustes del Sistema > General > Ítems de inicio",
+  "allow_headless_url_disable": "Permitir que los scripts apaguen la última pantalla",
+  "allow_headless_url_disable_help": "Permite que un apagado sin pantalla omita la cuenta atrás de seguridad de 15 segundos. Déjalo desactivado salvo que controles este Mac en remoto.",
   "cancel": "Cancelar",
   "no_cached_profiles": "No se encontraron perfiles en caché.",
   "failed_login_item": "Error al actualizar ítem de inicio: %@",
