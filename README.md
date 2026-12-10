@@ -72,7 +72,7 @@ is no separate background process to keep alive.
 | `simpledisplay://remove?id=N` or `?name=S`                              | Remove a virtual display.           |
 | `simpledisplay://reconfigure?id=N&width=N&height=N[&refresh=N][&hidpi=true]` | Resize a virtual display in place. |
 | `simpledisplay://enable?id=N` or `?name=S`                              | Turn a display back on.             |
-| `simpledisplay://disable?id=N` or `?name=S` `[&headless=true]`          | Turn a display off (it goes dark and leaves the desktop). If it is the last visible display, a 15 s countdown turns it back on unless someone clicks **Keep off**; `headless=true` confirms up front. |
+| `simpledisplay://disable?id=N` or `?name=S` `[&headless=true]`          | Turn a display off (it goes dark and leaves the desktop). If it is the last visible display, a 15 s countdown turns it back on unless someone clicks **Keep off**; `headless=true` asks to skip that countdown, but only when **Settings → Allow scripts to turn off the last display** is enabled. |
 | `simpledisplay://mirror?id=N` or `?name=S`                              | Mirror a physical display onto the main display (virtual displays can't be mirror sources, see below). |
 | `simpledisplay://unmirror?id=N` or `?name=S`                            | Stop mirroring a display.           |
 | `simpledisplay://mode?id=N` or `?name=S` `&width=N&height=N[&hidpi=true][&refresh=N]` | Switch a display (physical or virtual) to one of the modes it offers; `hidpi` picks the Retina "looks like" variant, omitted keeps the current scale and rate. |
@@ -93,7 +93,7 @@ simpledisplayctl create --width 2732 --height 2048 --name "iPad Pro" --hidpi
 simpledisplayctl remove --name "iPad Pro"
 simpledisplayctl reconfigure --id 3 --width 1600 --height 1200
 simpledisplayctl disable --name "DELL U2723QE"      # off for real; 15 s countdown if it is the last visible display
-simpledisplayctl disable --id 2 --headless          # confirm up front (remote sessions, scripts)
+simpledisplayctl disable --id 2 --headless          # skip the countdown (needs the Settings toggle)
 simpledisplayctl enable --id 2
 simpledisplayctl mirror --name "DELL U2723QE"       # physical display -> mirror of the main display
 simpledisplayctl unmirror --name "DELL U2723QE"

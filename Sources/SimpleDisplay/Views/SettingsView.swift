@@ -6,6 +6,7 @@ struct SettingsView: View {
     @Environment(LocaleManager.self) private var locale
     @State private var launchAtLogin: Bool = false
     @State private var loginItemNeedsApproval: Bool = false
+    @State private var allowHeadlessURLDisable: Bool = false
     /// Prevents onChange from firing during initial onAppear value loading
     @State private var didLoadInitialValues: Bool = false
 
@@ -76,6 +77,30 @@ struct SettingsView: View {
                                 }
                                 .padding(.leading, 36)
                             }
+                        }
+                    }
+
+                    // URL automation: let a script skip the last-display countdown
+                    settingsRow {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Toggle(isOn: $allowHeadlessURLDisable) {
+                                HStack(spacing: 10) {
+                                    settingsIcon("eye.slash", color: .orange)
+                                    Text(locale.t("allow_headless_url_disable"))
+                                        .font(.callout)
+                                }
+                            }
+                            .toggleStyle(.switch)
+                            .controlSize(.small)
+                            .onChange(of: allowHeadlessURLDisable) { _, newValue in
+                                guard didLoadInitialValues else { return }
+                                viewModel.allowHeadlessURLDisable = newValue
+                            }
+
+                            Text(locale.t("allow_headless_url_disable_help"))
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .padding(.leading, 36)
                         }
                     }
 
@@ -172,6 +197,7 @@ struct SettingsView: View {
             let status = SMAppService.mainApp.status
             launchAtLogin = status == .enabled
             loginItemNeedsApproval = status == .requiresApproval
+            allowHeadlessURLDisable = viewModel.allowHeadlessURLDisable
             DispatchQueue.main.async {
                 didLoadInitialValues = true
             }

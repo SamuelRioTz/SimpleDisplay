@@ -5,6 +5,8 @@
   "version_format": "Version %@",
   "launch_at_login": "Beim Anmelden starten",
   "login_item_needs_approval": "Genehmigung erforderlich unter Systemeinstellungen > Allgemein > Anmeldeobjekte",
+  "allow_headless_url_disable": "Skripten erlauben, den letzten Bildschirm auszuschalten",
+  "allow_headless_url_disable_help": "Lässt ein Headless-Ausschalten die 15-sekündige Sicherheitsverzögerung überspringen. Nur aktivieren, wenn dieser Mac aus der Ferne gesteuert wird.",
   "cancel": "Abbrechen",
   "no_cached_profiles": "Keine zwischengespeicherten Profile gefunden.",
   "failed_login_item": "Anmeldeobjekt konnte nicht aktualisiert werden: %@",

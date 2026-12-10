@@ -5,6 +5,8 @@
   "version_format": "Version %@",
   "launch_at_login": "Launch at login",
   "login_item_needs_approval": "Requires approval in System Settings > General > Login Items",
+  "allow_headless_url_disable": "Allow scripts to turn off the last display",
+  "allow_headless_url_disable_help": "Lets a headless disable skip the 15-second safety countdown. Leave off unless you control this Mac remotely.",
   "cancel": "Cancel",
   "no_cached_profiles": "No cached profiles found.",
   "failed_login_item": "Failed to update login item: %@",
