@@ -41,6 +41,9 @@ debug:
 	@/usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString $(VERSION)" $(OUT_DIR)/$(APP_NAME)-debug.app/Contents/Info.plist
 	@/usr/libexec/PlistBuddy -c "Set :CFBundleVersion $(VERSION)" $(OUT_DIR)/$(APP_NAME)-debug.app/Contents/Info.plist
 	@cp branding/assets/AppIcon.icns $(OUT_DIR)/$(APP_NAME)-debug.app/Contents/Resources/AppIcon.icns
+	@# Without the SwiftPM resource bundle the app crashes at launch ("unable to find
+	@# bundle named SimpleDisplay_SimpleDisplay"), so a missing one fails the build.
+	@cp -R .build/debug/$(APP_NAME)_$(APP_NAME).bundle $(OUT_DIR)/$(APP_NAME)-debug.app/Contents/Resources/
 	@echo "Built $(OUT_DIR)/$(APP_NAME)-debug.app ($(VERSION))"
 
 build:
