@@ -961,7 +961,11 @@ final class DisplayManagerViewModel {
             ]
         }
         if let data = try? JSONSerialization.data(withJSONObject: items, options: [.sortedKeys]) {
-            try? data.write(to: URL(fileURLWithPath: "/tmp/simpledisplay-status.json"))
+            do {
+                try StatusSnapshotFile.write(data)
+            } catch {
+                logger.error("Failed to write status snapshot: \(error.localizedDescription)")
+            }
         }
     }
 
