@@ -27,7 +27,7 @@ Turning displays off can leave you without a picture. Turning off the last scree
 
 ## Free way to turn off your MacBook screen
 
-Yes, without closing the lid, as long as another display, real or virtual, stays on: flip the MacBook screen's toggle in the menu bar.
+SimpleDisplay turns off the MacBook screen without closing the lid, as long as another display, real or virtual, stays on: flip its toggle in the menu bar.
 Your only display cannot be turned off; add a virtual one and it can, guarded by a 15 s countdown that turns it back on unless you click **Keep off**.
 
 To get the screen back, flip its toggle again, or log out or restart (see below for what happens when the app launches again).

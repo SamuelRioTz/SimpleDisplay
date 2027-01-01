@@ -145,6 +145,7 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 /* Get started */
 .get-started { padding: 80px 0; }
 .get-started-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.get-started-grid > * { min-width: 0; }
 .start-card {
     background: var(--card); border: 1px solid var(--border);
     border-radius: 20px; padding: 36px;
@@ -161,7 +162,7 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 .code-block {
     background: #0D0D14; border-radius: 10px; padding: 16px;
     font-family: 'SF Mono', 'Fira Code', monospace; font-size: 13px;
-    color: var(--muted); line-height: 1.8; margin-bottom: 20px;
+    color: var(--muted); line-height: 1.8; margin-bottom: 20px; overflow-x: auto;
 }
 .code-block .cmd { color: var(--text); }
 .code-block .comment { color: #555570; }
@@ -205,10 +206,11 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 .article strong { color: var(--text); }
 .article a:not(.btn) { color: var(--blue); }
 .article code { color: var(--text); overflow-wrap: anywhere; }
-.article .code-block { margin: 12px 0 0; overflow-wrap: anywhere; }
+.article .code-block { margin: 12px 0 0; }
 .article .compare { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0 0 16px; font-size: 14px; }
 .compare th, .compare td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
 .compare th:first-child { width: 44%; }
+.compare thead th { overflow-wrap: normal; }
 .compare td { color: var(--muted); }
 .compare .source { display: block; margin-top: 4px; font-size: 11px; font-weight: 400; color: var(--muted); }
 
@@ -220,13 +222,19 @@ footer p + p { margin-top: 8px; }
 
 .icon { width: 18px; height: 18px; flex-shrink: 0; }
 
+/* The Spanish and German in-page links only fit above this width. */
+@media (max-width: 960px) {
+    .nav-links > .nav-anchor { display: none; }
+}
+
 @media (max-width: 768px) {
     .container { padding: 0 16px; }
 
     /* Nav: hide in-page anchors, keep brand + GitHub + lang switcher */
     nav { padding: 14px 0; }
-    .nav-links { gap: 10px; }
-    .nav-links > .nav-anchor { display: none; }
+    nav .container { gap: 8px; }
+    .nav-links { gap: 6px; }
+    .nav-brand { gap: 8px; }
     .nav-brand span { font-size: 16px; }
     .btn { padding: 8px 14px; font-size: 13px; }
     .lang-switcher { gap: 2px; margin-left: 4px; }
@@ -248,6 +256,7 @@ footer p + p { margin-top: 8px; }
     .article { padding-top: 32px; padding-bottom: 56px; }
     .article h1 { font-size: 28px; }
     .section-desc { font-size: 15px; margin-bottom: 32px; }
+    .compare thead th { padding: 8px 4px; font-size: 12px; }
 
     /* Grids collapse */
     .feature-grid { grid-template-columns: 1fr; }
@@ -256,7 +265,7 @@ footer p + p { margin-top: 8px; }
     .how-grid { grid-template-columns: 1fr; gap: 40px; }
     .get-started-grid { grid-template-columns: 1fr; }
     .limitations-grid { grid-template-columns: 1fr; }
-    .vd-grid > *, .how-grid > *, .get-started-grid > * { min-width: 0; }
+    .vd-grid > *, .how-grid > * { min-width: 0; }
 
     /* Stats */
     .stats-grid { flex-wrap: wrap; gap: 24px 32px; }
@@ -274,18 +283,23 @@ footer p + p { margin-top: 8px; }
     /* Terminal blocks: allow horizontal scroll, smaller text */
     .terminal { padding: 20px; border-radius: 12px; }
     .terminal-body { font-size: 11px; line-height: 1.8; padding: 16px; overflow-x: auto; white-space: nowrap; }
-    .code-block { font-size: 12px; overflow-x: auto; }
+    .code-block { font-size: 12px; }
+}
+
+/* The labelled GitHub button needs 390px next to the brand and languages. */
+@media (max-width: 400px) {
+    .nav-github-label { display: none; }
+    .nav-links .nav-github { padding: 7px 9px; }
 }
 
 @media (max-width: 380px) {
     .hero h1 { font-size: 30px; }
     .hero p { font-size: 15px; }
     .section-title { font-size: 22px; }
-    .nav-links { gap: 6px; }
     .btn { padding: 7px 10px; font-size: 12px; }
+    .code-block { font-size: 11px; }
+    .lang-switcher { margin-left: 0; }
     .nav-links .lang-btn { padding: 3px 6px; }
-    .nav-github-label { display: none; }
-    .nav-github { padding: 7px 9px; }
     .compare th, .compare td { padding: 6px 3px; font-size: 11px; }
     .compare thead th { font-size: 10px; }
 }

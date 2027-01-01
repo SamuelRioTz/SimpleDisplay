@@ -324,7 +324,7 @@ class PagesTest(unittest.TestCase):
                 subtitle = texts["hero_subtitle"]
                 self.assertIn(sentence, subtitle)
                 self.assertIn("macOS 14", subtitle)
-                self.assertIn(f"<p>{subtitle}</p>", file_of(url).read_text(encoding="utf-8"))
+                self.assertIn(f"<p>{html.escape(subtitle)}</p>", file_of(url).read_text(encoding="utf-8"))
 
     def test_each_home_describes_the_app_as_structured_data(self):
         self.assertEqual({url for url, page in self.pages.items() if page.structured_data}, set(HOMES))
