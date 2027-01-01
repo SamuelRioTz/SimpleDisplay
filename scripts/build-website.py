@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "website-src"
 SITE = ROOT / "website"
 BASE_URL = "https://simpledisplay.app"
+REPOSITORY = "https://github.com/SamuelRioTz/SimpleDisplay"
 DEFAULT_LANGUAGE = "en"
 OG_LOCALES = {"en": "en_US", "es": "es_ES", "de": "de_DE"}
 
@@ -80,6 +81,26 @@ def page_values(page, language):
     }
 
 
+def structured_data(page, language, texts):
+    """SoftwareApplication JSON-LD, safe to place inside a script element."""
+    data = {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "SimpleDisplay",
+        "description": texts["meta_description"],
+        "url": BASE_URL + url_path(page, language),
+        "inLanguage": language,
+        "operatingSystem": "macOS 14.0 or later",
+        "applicationCategory": "UtilitiesApplication",
+        "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"},
+        "isAccessibleForFree": True,
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "downloadUrl": f"{REPOSITORY}/releases/latest/download/SimpleDisplay.dmg",
+        "sameAs": [REPOSITORY],
+    }
+    return json.dumps(data, ensure_ascii=False).replace("<", "\\u003c")
+
+
 def render(template, values, where, errors):
     def replace(match):
         raw, escaped = match.groups()
@@ -133,7 +154,10 @@ def build():
         template = read_template(page.source)
         used_keys.update(raw or escaped for raw, escaped in PLACEHOLDER.findall(template))
         for language in page.languages:
-            values = {**translations[language], **page_values(page, language)}
+            texts_of_page = translations[language]
+            values = {**texts_of_page, **page_values(page, language)}
+            if "meta_description" in texts_of_page:
+                values["structured_data"] = structured_data(page, language, texts_of_page)
             document = render(template, values, f"{language}: {page.source}", errors)
             outputs[output_path(page, language)] = with_generated_notice(document, page, language)
     for language, texts in translations.items():

@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Checks the generated website. Usage: python3 scripts/test_website.py"""
+import html
 import json
 import re
 import shutil
@@ -37,7 +38,9 @@ class PageParser(HTMLParser):
         self.alternates = {}
         self.links = []
         self.ids = set()
+        self.structured_data = []
         self._in_title = False
+        self._in_structured_data = False
         self.feed(path.read_text(encoding="utf-8"))
 
     def handle_starttag(self, tag, attributes):
@@ -48,6 +51,9 @@ class PageParser(HTMLParser):
             self.lang = attributes.get("lang")
         elif tag == "title":
             self._in_title = True
+        elif tag == "script" and attributes.get("type") == "application/ld+json":
+            self._in_structured_data = True
+            self.structured_data.append("")
         elif tag == "meta" and attributes.get("name") == "description":
             self.description = attributes.get("content")
         if tag == "link" and attributes.get("rel") == "canonical":
@@ -60,10 +66,14 @@ class PageParser(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self._in_title = False
+        elif tag == "script":
+            self._in_structured_data = False
 
     def handle_data(self, data):
         if self._in_title:
             self.title += data
+        if self._in_structured_data:
+            self.structured_data[-1] += data
 
 
 def url_of(path):
@@ -121,6 +131,15 @@ class BuildTest(unittest.TestCase):
         for text in expected:
             self.assertIn(text, result.stderr)
         self.assertEqual(generated_files(copy.root / "website"), {})
+
+    def test_structured_data_cannot_close_its_script_element(self):
+        copy = SiteCopy(self)
+        description = "a </script><b> description"
+        copy.edit_texts("en", lambda texts: texts.update(meta_description=description))
+        result = copy.build()
+        self.assertEqual(result.returncode, 0, result.stderr)
+        page = PageParser(copy.root / "website" / "index.html")
+        self.assertEqual([json.loads(block)["description"] for block in page.structured_data], [description])
 
     def test_fails_when_a_language_lacks_a_key(self):
         copy = SiteCopy(self)
@@ -233,6 +252,36 @@ class PagesTest(unittest.TestCase):
                 self.assertIn(sentence, subtitle)
                 self.assertIn("macOS 14", subtitle)
                 self.assertIn(f"<p>{subtitle}</p>", file_of(url).read_text(encoding="utf-8"))
+
+    def test_each_home_describes_the_app_as_structured_data(self):
+        self.assertEqual({url for url, page in self.pages.items() if page.structured_data}, {"/", "/es/", "/de/"})
+        for url, page in self.pages.items():
+            with self.subTest(url):
+                self.assertEqual(len(page.structured_data), 1)
+                data = json.loads(page.structured_data[0])
+                self.assertEqual(data["@type"], "SoftwareApplication")
+                self.assertEqual(data["description"], page.description)
+                self.assertEqual([data["url"]], page.canonicals)
+                self.assertEqual(data["inLanguage"], page.lang)
+                self.assertIn(data["downloadUrl"], page.links)
+                self.assertEqual(data["offers"]["price"], 0)
+
+    def test_no_page_claims_ratings_reviews_or_faq_markup(self):
+        for url in self.pages:
+            with self.subTest(url):
+                text = file_of(url).read_text(encoding="utf-8")
+                self.assertNotRegex(text, r'aggregateRating|"review|itemprop="review|FAQPage')
+
+    def test_each_home_shows_the_faq_in_its_html(self):
+        for url, page in self.pages.items():
+            with self.subTest(url):
+                self.assertIn("faq", page.ids)
+                path = SITE / "l10n" / f"{page.lang}.json"
+                texts = json.loads(path.read_text(encoding="utf-8"))
+                text = file_of(url).read_text(encoding="utf-8")
+                for number in range(1, 8):
+                    self.assertIn(f"<h3>{html.escape(texts[f'faq_q{number}'])}</h3>", text)
+                    self.assertIn(f"<p>{html.escape(texts[f'faq_a{number}'])}</p>", text)
 
 
 if __name__ == "__main__":
