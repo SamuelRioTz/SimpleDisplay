@@ -18,6 +18,9 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "website"
 BASE_URL = "https://simpledisplay.app"
 TRANSLATED = ("es", "de")
+HOMES = ("/", "/es/", "/de/")
+GUIDE = "/turn-off-macbook-screen"
+NOT_FOUND = "/404"
 SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 STAYS_ON = {
     "en": "Keep at least one display on, real or virtual.",
@@ -36,6 +39,7 @@ class PageParser(HTMLParser):
         self.title = ""
         self.description = None
         self.canonicals = []
+        self.robots = None
         self.alternates = {}
         self.links = []
         self.ids = set()
@@ -57,6 +61,8 @@ class PageParser(HTMLParser):
             self.structured_data.append("")
         elif tag == "meta" and attributes.get("name") == "description":
             self.description = attributes.get("content")
+        elif tag == "meta" and attributes.get("name") == "robots":
+            self.robots = attributes.get("content")
         if tag == "link" and attributes.get("rel") == "canonical":
             self.canonicals.append(attributes["href"])
         elif tag == "link" and attributes.get("rel") == "alternate":
@@ -78,12 +84,14 @@ class PageParser(HTMLParser):
 
 
 def url_of(path):
-    return "/" + path.relative_to(SITE).as_posix().removesuffix("index.html")
+    return "/" + path.relative_to(SITE).as_posix().removesuffix("index.html").removesuffix(".html")
 
 
 def file_of(url_path):
     target = SITE / unquote(url_path).lstrip("/")
-    return target / "index.html" if url_path.endswith("/") else target
+    if url_path.endswith("/"):
+        return target / "index.html"
+    return target if target.suffix else target.with_suffix(".html")
 
 
 def generated_files(site):
@@ -215,10 +223,38 @@ class PagesTest(unittest.TestCase):
                 self.assertTrue(page.title.strip())
                 self.assertTrue((page.description or "").strip())
 
+    def indexed_pages(self):
+        return {url: page for url, page in self.pages.items() if url != NOT_FOUND}
+
     def test_canonical_is_the_page_itself(self):
-        for url, page in self.pages.items():
+        for url, page in self.indexed_pages().items():
             with self.subTest(url):
                 self.assertEqual(page.canonicals, [BASE_URL + url])
+
+    def test_not_found_page_is_not_indexed_and_links_home(self):
+        page = self.pages[NOT_FOUND]
+        self.assertEqual(page.robots, "noindex")
+        self.assertEqual(page.canonicals, [])
+        self.assertEqual(page.alternates, {})
+        self.assertIn("/", page.links)
+        self.assertEqual([url for url, other in self.pages.items() if other.robots], [NOT_FOUND])
+
+    def test_firebase_serves_extensionless_urls(self):
+        hosting = json.loads((ROOT / "firebase.json").read_text(encoding="utf-8"))["hosting"]
+        self.assertIs(hosting["cleanUrls"], True)
+
+    def test_no_internal_link_ends_in_html(self):
+        for url, page in self.pages.items():
+            for link in page.links:
+                if link.startswith(("/", BASE_URL)):
+                    with self.subTest(page=url, link=link):
+                        self.assertFalse(urlsplit(link).path.endswith(".html"))
+
+    def test_every_page_links_to_the_guide_as_english(self):
+        for url in self.pages:
+            with self.subTest(url):
+                text = file_of(url).read_text(encoding="utf-8")
+                self.assertIn(f'<a href="{GUIDE}" hreflang="en">', text.split("<footer>")[1])
 
     def test_hreflang_sets_are_reciprocal(self):
         for url, page in self.pages.items():
@@ -241,7 +277,7 @@ class PagesTest(unittest.TestCase):
                 link.get("hreflang"): link.get("href")
                 for link in entry.findall("{http://www.w3.org/1999/xhtml}link")}
         self.assertEqual(len(listed), len(entries))
-        self.assertEqual(listed, {url: page.alternates for url, page in self.pages.items()})
+        self.assertEqual(listed, {url: page.alternates for url, page in self.indexed_pages().items()})
 
     def test_internal_links_and_fragments_resolve(self):
         for url, page in self.pages.items():
@@ -259,6 +295,7 @@ class PagesTest(unittest.TestCase):
     def test_only_script_is_the_analytics_beacon_at_the_end_of_the_body(self):
         beacon = (ROOT / "website-src" / "partials" / "scripts.html").read_text(encoding="utf-8").strip()
         self.assertIn("static.cloudflareinsights.com/beacon.min.js", beacon)
+        self.assertLessEqual({*HOMES, GUIDE, NOT_FOUND}, set(self.pages))
         for url in self.pages:
             with self.subTest(url):
                 text = file_of(url).read_text(encoding="utf-8")
@@ -288,8 +325,9 @@ class PagesTest(unittest.TestCase):
                 self.assertIn(f"<p>{subtitle}</p>", file_of(url).read_text(encoding="utf-8"))
 
     def test_each_home_describes_the_app_as_structured_data(self):
-        self.assertEqual({url for url, page in self.pages.items() if page.structured_data}, {"/", "/es/", "/de/"})
-        for url, page in self.pages.items():
+        self.assertEqual({url for url, page in self.pages.items() if page.structured_data}, set(HOMES))
+        for url in HOMES:
+            page = self.pages[url]
             with self.subTest(url):
                 self.assertEqual(len(page.structured_data), 1)
                 data = json.loads(page.structured_data[0])
@@ -307,7 +345,8 @@ class PagesTest(unittest.TestCase):
                 self.assertNotRegex(text, r'aggregateRating|"review|itemprop="review|FAQPage')
 
     def test_each_home_shows_the_faq_in_its_html(self):
-        for url, page in self.pages.items():
+        for url in HOMES:
+            page = self.pages[url]
             with self.subTest(url):
                 self.assertIn("faq", page.ids)
                 path = SITE / "l10n" / f"{page.lang}.json"

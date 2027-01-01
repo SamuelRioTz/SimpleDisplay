@@ -23,10 +23,13 @@ class Page(NamedTuple):
     source: str
     output: str
     languages: tuple
+    indexed: bool = True
 
 
 PAGES = (
     Page("home.html", "index.html", ("en", "es", "de")),
+    Page("turn-off-macbook-screen.html", "turn-off-macbook-screen.html", ("en",)),
+    Page("404.html", "404.html", ("en",), indexed=False),
 )
 
 INCLUDE = re.compile(r"\{\{> ([\w-]+)\}\}")
@@ -38,7 +41,7 @@ def output_path(page, language):
 
 
 def url_path(page, language):
-    return "/" + output_path(page, language).removesuffix("index.html")
+    return "/" + output_path(page, language).removesuffix("index.html").removesuffix(".html")
 
 
 def read_template(source):
@@ -124,7 +127,7 @@ def with_generated_notice(document, page, language):
 
 def sitemap():
     entries = []
-    for page in PAGES:
+    for page in (p for p in PAGES if p.indexed):
         links = "".join(
             f'    <xhtml:link rel="alternate" hreflang="{code}" href="{url}"/>\n' for code, url in alternates(page))
         entries += [f"  <url>\n    <loc>{BASE_URL + url_path(page, language)}</loc>\n{links}  </url>\n"

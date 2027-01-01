@@ -7,6 +7,7 @@
 - [Home](https://simpledisplay.app/): features, safety, automation and known limitations
 - [Español](https://simpledisplay.app/es/): the same page in Spanish
 - [Deutsch](https://simpledisplay.app/de/): the same page in German
+- [Turn off the MacBook screen with an external monitor](https://simpledisplay.app/turn-off-macbook-screen): steps, how to get it back, sleep and restart
 
 ## Project
 

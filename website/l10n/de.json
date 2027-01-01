@@ -122,6 +122,7 @@
   "community_contribute": "Beitragen",
   "community_contact": "Kontakt",
   "footer": "© 2026 SimpleDisplay · Lizenziert unter <a href=\"https://github.com/SamuelRioTz/SimpleDisplay/blob/main/LICENSE\">GPL-3.0</a> · <a href=\"mailto:info@simpledisplay.app\">info@simpledisplay.app</a> · Gemacht für macOS",
+  "footer_guide": "MacBook-Bildschirm ausschalten (auf Englisch)",
   "meta_title": "SimpleDisplay: Mac-Bildschirme ausschalten, virtuelle anlegen",
   "meta_description": "Schalte einen Mac-Bildschirm aus, ohne ihn abzustecken, und füge virtuelle hinzu. Kostenlose Open-Source-App für die Menüleiste, ab macOS 14.",
   "og_image_alt": "SimpleDisplay-Logo",

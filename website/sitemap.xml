@@ -21,4 +21,7 @@
     <xhtml:link rel="alternate" hreflang="de" href="https://simpledisplay.app/de/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://simpledisplay.app/"/>
   </url>
+  <url>
+    <loc>https://simpledisplay.app/turn-off-macbook-screen</loc>
+  </url>
 </urlset>
