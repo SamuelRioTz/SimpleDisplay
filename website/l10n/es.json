@@ -85,6 +85,7 @@
   "start_first_launch": "Primer inicio",
   "start_first_launch_desc": "Desde la v1.6.1 la app está firmada con Developer ID y notarizada por Apple, así que se abre como cualquier otra. Las versiones anteriores se bloqueaban al abrirlas por primera vez: ve a <strong style=\"color:var(--text);\">Ajustes del Sistema → Privacidad y seguridad</strong> y pulsa <strong style=\"color:var(--text);\">Abrir de todos modos</strong>, una sola vez.",
   "start_download_btn": "Descargar última versión",
+  "start_brew_label": "O instálala con Homebrew:",
   "start_dev": "Para desarrolladores",
   "start_build_title": "Compilar desde el código",
   "start_build_desc": "Clona el repositorio y compila con un solo comando. Requiere Xcode Command Line Tools.",

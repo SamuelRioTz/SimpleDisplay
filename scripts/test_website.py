@@ -91,6 +91,16 @@ def generated_files(site):
             for path in [*site.rglob("*.html"), *site.glob("sitemap.xml")]}
 
 
+class InstallTest(unittest.TestCase):
+    def test_every_language_offers_homebrew_after_the_dmg(self):
+        command = "brew install --cask SamuelRioTz/tap/simpledisplay"
+        for url in ("/", "/es/", "/de/"):
+            with self.subTest(url):
+                card = file_of(url).read_text(encoding="utf-8").split('id="get-started"')[1]
+                self.assertLess(card.index("SimpleDisplay.dmg"), card.index(command))
+        self.assertIn(command, (ROOT / "README.md").read_text(encoding="utf-8"))
+
+
 class CrawlerFilesTest(unittest.TestCase):
     CRAWLERS = ("Googlebot", "Google-Extended", "bingbot", "OAI-SearchBot", "GPTBot", "PerplexityBot",
                 "Applebot", "Applebot-Extended", "DuckAssistBot", "CCBot", "*")

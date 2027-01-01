@@ -56,6 +56,12 @@ To get the screen back, flip its toggle again, or log out or restart (see below 
 
 Download the latest DMG from [Releases](https://github.com/SamuelRioTz/SimpleDisplay/releases/latest), open it, and drag SimpleDisplay to Applications.
 
+### Homebrew
+
+```bash
+brew install --cask SamuelRioTz/tap/simpledisplay
+```
+
 ### First launch
 
 Since v1.6.1 the DMG is signed with a Developer ID and notarized by Apple, so it opens like any other app.
