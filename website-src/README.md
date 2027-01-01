@@ -9,3 +9,6 @@ python3 scripts/test_website.py
 ```
 
 Commit the sources together with the generated files.
+
+Preview the site as Cloudflare serves it with `npx wrangler dev`, from the repository root.
+Publish it to https://simpledisplay.app with `npx wrangler deploy`.

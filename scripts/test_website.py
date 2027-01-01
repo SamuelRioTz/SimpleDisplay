@@ -19,7 +19,6 @@ SITE = ROOT / "website"
 BASE_URL = "https://simpledisplay.app"
 TRANSLATED = ("es", "de")
 HOMES = ("/", "/es/", "/de/")
-GUIDE = "/turn-off-macbook-screen"
 COMPARISON = "/free-betterdisplay-alternative"
 PRIVACY = {"en": "/privacy", "es": "/es/privacy", "de": "/de/privacy"}
 NOT_FOUND = "/404"
@@ -241,9 +240,13 @@ class PagesTest(unittest.TestCase):
         self.assertIn("/", page.links)
         self.assertEqual([url for url, other in self.pages.items() if other.robots], [NOT_FOUND])
 
-    def test_firebase_serves_extensionless_urls(self):
-        hosting = json.loads((ROOT / "firebase.json").read_text(encoding="utf-8"))["hosting"]
-        self.assertIs(hosting["cleanUrls"], True)
+    def test_wrangler_publishes_the_site_on_its_domain_without_the_source_texts(self):
+        # Kept free of comments so that the json module can read it.
+        config = json.loads((ROOT / "wrangler.jsonc").read_text(encoding="utf-8"))
+        self.assertEqual(config["assets"], {"directory": "./website", "html_handling": "auto-trailing-slash",
+                                            "not_found_handling": "404-page"})
+        self.assertEqual(config["routes"], [{"pattern": urlsplit(BASE_URL).netloc, "custom_domain": True}])
+        self.assertIn("l10n/", (SITE / ".assetsignore").read_text(encoding="utf-8").splitlines())
 
     def test_no_internal_link_ends_in_html(self):
         for url, page in self.pages.items():
@@ -252,11 +255,11 @@ class PagesTest(unittest.TestCase):
                     with self.subTest(page=url, link=link):
                         self.assertFalse(urlsplit(link).path.endswith(".html"))
 
-    def test_every_page_links_to_the_guide_as_english(self):
+    def test_every_page_links_to_the_comparison_as_english(self):
         for url in self.pages:
             with self.subTest(url):
                 text = file_of(url).read_text(encoding="utf-8")
-                self.assertIn(f'<a href="{GUIDE}" hreflang="en">', text.split("<footer>")[1])
+                self.assertIn(f'<a href="{COMPARISON}" hreflang="en">', text.split("<footer>")[1])
 
     def test_hreflang_sets_are_reciprocal(self):
         for url, page in self.pages.items():
@@ -294,10 +297,24 @@ class PagesTest(unittest.TestCase):
                     if target.fragment:
                         self.assertIn(target.fragment, self.pages[path].ids)
 
+    def test_nothing_links_to_an_unpublished_page(self):
+        sitemap = ElementTree.parse(SITE / "sitemap.xml").getroot()
+        links = {"sitemap.xml": [loc.text for loc in sitemap.iter(f"{SITEMAP}loc")],
+                 "llms.txt": re.findall(re.escape(BASE_URL) + r"[^)\s]*",
+                                        (SITE / "llms.txt").read_text(encoding="utf-8"))}
+        links.update({url: page.links + list(page.alternates.values()) for url, page in self.pages.items()})
+        for source, targets in links.items():
+            for link in targets:
+                target = urlsplit(link.removeprefix(BASE_URL))
+                if target.scheme or target.netloc or Path(target.path).suffix not in ("", ".html"):
+                    continue
+                with self.subTest(source=source, link=link):
+                    self.assertIn(target.path or source, self.pages)
+
     def test_only_script_is_the_analytics_beacon_at_the_end_of_the_body(self):
         beacon = (ROOT / "website-src" / "partials" / "scripts.html").read_text(encoding="utf-8").strip()
         self.assertIn("static.cloudflareinsights.com/beacon.min.js", beacon)
-        self.assertLessEqual({*HOMES, GUIDE, COMPARISON, NOT_FOUND}, set(self.pages))
+        self.assertLessEqual({*HOMES, COMPARISON, NOT_FOUND}, set(self.pages))
         for url in self.pages:
             with self.subTest(url):
                 text = file_of(url).read_text(encoding="utf-8")
@@ -419,7 +436,7 @@ class LegalTest(unittest.TestCase):
                 self.assertEqual(set(self.pages[url].alternates), {"en", "es", "de", "x-default"})
 
     def test_recovery_text_is_next_to_the_main_download(self):
-        downloads = {url: ("en", "<h2>Download</h2>") for url in (GUIDE, COMPARISON)}
+        downloads = {COMPARISON: ("en", "<h2>Download</h2>")}
         downloads.update({url: (language, 'id="get-started"') for language, url in zip(("en", "es", "de"), HOMES)})
         for url, (language, start) in downloads.items():
             with self.subTest(url):
