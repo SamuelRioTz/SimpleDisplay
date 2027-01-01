@@ -14,6 +14,8 @@
   <a href="https://simpledisplay.app">simpledisplay.app</a>
 </p>
 
+Turning displays off can leave you without a picture. Turning off the last screen you can see from the menu starts a 15-second countdown that turns it back on unless you click **Keep off**. After that, logging out or restarting brings it back, but SimpleDisplay applies your choice again when it opens. Provided as is, without warranty (GPL-3.0).
+
 <p align="center">
   <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest"><img src="https://img.shields.io/github/v/release/SamuelRioTz/SimpleDisplay?sort=semver" alt="Latest Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License"></a>
@@ -30,9 +32,9 @@ Your only display cannot be turned off; add a virtual one and it can, guarded by
 
 To get the screen back, flip its toggle again, or log out or restart (see below for what happens when the app launches again).
 
-## Why it is safe
+## Before you install it
 
-- Signed with a Developer ID and notarized by Apple (an automated malware scan)
+- Signed with a Developer ID and notarized
 - Open source, with no third-party dependencies, and the app makes no network requests
 - Uses private Apple APIs: it is not on the Mac App Store and a future macOS version may break it
 - Turning off your last visible screen starts the countdown; logout or restart brings every display back, and SimpleDisplay re-applies your saved choices when it launches (including a confirmed **Keep off**)
@@ -64,7 +66,7 @@ brew install --cask SamuelRioTz/tap/simpledisplay
 
 ### First launch
 
-Since v1.6.1 the DMG is signed with a Developer ID and notarized by Apple, so it opens like any other app.
+Since v1.6.1 the DMG is signed with a Developer ID and notarized, so it opens like any other app.
 
 > Older builds (v1.6.0 and before) were only ad-hoc signed and macOS blocks them on first launch: open **System Settings → Privacy & Security**, find the message saying SimpleDisplay was blocked, and click **Open Anyway**. Once is enough.
 
@@ -186,3 +188,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for build instructions and guidelines.
 ## Acknowledgments
 
 Built with insights from the macOS display management community, including [BetterDisplay](https://github.com/waydabber/BetterDisplay), [DeskPad](https://github.com/Stengo/DeskPad), and [displayplacer](https://github.com/jakehilborn/displayplacer).
+
+## Trademarks
+
+Mac, MacBook, Mac mini and macOS are trademarks of Apple Inc. SimpleDisplay is not affiliated with Apple or with the makers of BetterDisplay.

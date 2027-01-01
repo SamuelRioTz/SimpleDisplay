@@ -204,6 +204,7 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 .article li p { margin-top: 12px; }
 .article strong { color: var(--text); }
 .article a:not(.btn) { color: var(--blue); }
+.article code { color: var(--text); overflow-wrap: anywhere; }
 .article .code-block { margin: 12px 0 0; overflow-wrap: anywhere; }
 .article .compare { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0 0 16px; font-size: 14px; }
 .compare th, .compare td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
@@ -215,6 +216,7 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; }
 footer p { color: var(--muted); font-size: 12px; }
 footer a { color: var(--blue); text-decoration: none; }
+footer p + p { margin-top: 8px; }
 
 .icon { width: 18px; height: 18px; flex-shrink: 0; }
 

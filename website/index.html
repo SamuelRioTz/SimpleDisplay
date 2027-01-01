@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SimpleDisplay: turn off a Mac screen, add virtual displays</title>
-    <meta name="description" content="Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed and notarized by Apple.">
+    <meta name="description" content="Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed with a Developer ID and notarized.">
     <link rel="canonical" href="https://simpledisplay.app/">
     <link rel="alternate" hreflang="en" href="https://simpledisplay.app/">
     <link rel="alternate" hreflang="es" href="https://simpledisplay.app/es/">
@@ -16,16 +16,16 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="SimpleDisplay">
     <meta property="og:title" content="SimpleDisplay: turn off a Mac screen, add virtual displays">
-    <meta property="og:description" content="Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed and notarized by Apple.">
+    <meta property="og:description" content="Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed with a Developer ID and notarized.">
     <meta property="og:image" content="https://simpledisplay.app/assets/logo.png">
     <meta property="og:image:width" content="512">
     <meta property="og:image:height" content="512">
     <meta property="og:image:alt" content="SimpleDisplay logo">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="SimpleDisplay: turn off a Mac screen, add virtual displays">
-    <meta name="twitter:description" content="Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed and notarized by Apple.">
+    <meta name="twitter:description" content="Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed with a Developer ID and notarized.">
     <meta name="twitter:image" content="https://simpledisplay.app/assets/logo.png">
-    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SimpleDisplay", "description": "Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed and notarized by Apple.", "url": "https://simpledisplay.app/", "inLanguage": "en", "operatingSystem": "macOS 14.0 or later", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}, "isAccessibleForFree": true, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg", "sameAs": ["https://github.com/SamuelRioTz/SimpleDisplay"]}</script>
+    <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "SimpleDisplay", "description": "Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed with a Developer ID and notarized.", "url": "https://simpledisplay.app/", "inLanguage": "en", "operatingSystem": "macOS 14.0 or later", "applicationCategory": "UtilitiesApplication", "offers": {"@type": "Offer", "price": 0, "priceCurrency": "USD"}, "isAccessibleForFree": true, "license": "https://www.gnu.org/licenses/gpl-3.0.html", "downloadUrl": "https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg", "sameAs": ["https://github.com/SamuelRioTz/SimpleDisplay"]}</script>
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/site.css">
@@ -60,7 +60,7 @@
     <div class="container">
         <div class="hero-badge">Open Source · GPL-3.0 · macOS 14+</div>
         <h1 style="text-wrap:balance;"><span>Turn off a Mac screen without unplugging it.</span><br><span class="grad">Add virtual displays. Free.</span></h1>
-        <p>A menu bar app for macOS 14 or later. Keep at least one display on, real or virtual. Signed and notarized by Apple.</p>
+        <p>A menu bar app for macOS 14 or later. Keep at least one display on, real or virtual. Signed with a Developer ID and notarized.</p>
         <div class="hero-cta">
             <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -148,12 +148,12 @@
 <section class="features" id="safety">
     <div class="container">
         <div class="section-label">Safety</div>
-        <h2 class="section-title">Why it is safe to open</h2>
+        <h2 class="section-title">Before you install it</h2>
         <p class="section-desc">Who signed it, what it does and how you get your screen back.</p>
         <div class="feature-grid">
             <div class="feature-card">
                 <h3>Signed and notarized</h3>
-                <p>The app is signed with a Developer ID and notarized by Apple. Notarization is an automated malware scan, not a review of the app.</p>
+                <p>The app is signed with a Developer ID and notarized. You download it from the project&#x27;s GitHub Releases.</p>
             </div>
             <div class="feature-card">
                 <h3>Open source</h3>
@@ -334,8 +334,9 @@
                 <p>Grab the latest DMG from GitHub Releases. Open it, drag to Applications, and you&#x27;re done.</p>
                 <div style="background:#0D0D14;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;">
                     <p style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;">First launch</p>
-                    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.6;">Since v1.6.1 the app is signed with a Developer ID and notarized by Apple, so it opens like any other app. Older builds were blocked on first launch: go to <strong style="color:var(--text);">System Settings → Privacy & Security</strong> and click <strong style="color:var(--text);">Open Anyway</strong>, once.</p>
+                    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.6;">Since v1.6.1 the app is signed with a Developer ID and notarized, so it opens like any other app. Older builds were blocked on first launch: go to <strong style="color:var(--text);">System Settings → Privacy & Security</strong> and click <strong style="color:var(--text);">Open Anyway</strong>, once.</p>
                 </div>
+                <p style="flex:0;font-size:12px;margin-bottom:16px;">Turning displays off can leave you without a picture. Turning off the last screen you can see from the menu starts a 15-second countdown that turns it back on unless you click Keep off. After that, logging out or restarting brings it back, but SimpleDisplay applies your choice again when it opens. Provided as is, without warranty (GPL-3.0).</p>
                 <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary" style="justify-content:center;">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
                     <span>Download latest release</span>
@@ -385,7 +386,7 @@
             </div>
             <div class="feature-card">
                 <h3>Is it safe to open?</h3>
-                <p>It is signed with a Developer ID and notarized by Apple. It uses private Apple APIs, so it is not on the Mac App Store and a future macOS may break it.</p>
+                <p>The source code is public, so you can read it or build it yourself, and the download comes from the project&#x27;s GitHub Releases. The app makes no network requests. It uses private Apple APIs, so it is not on the Mac App Store and a future macOS may break it.</p>
             </div>
             <div class="feature-card">
                 <h3>Does the app connect to the internet?</h3>
@@ -470,7 +471,8 @@
 
 <footer>
     <div class="container">
-        <p>© 2026 SimpleDisplay · Licensed under <a href="https://github.com/SamuelRioTz/SimpleDisplay/blob/main/LICENSE">GPL-3.0</a> · <a href="mailto:info@simpledisplay.app">info@simpledisplay.app</a> · Made for macOS · <a href="/turn-off-macbook-screen" hreflang="en">Turn off the MacBook screen</a> · <a href="/free-betterdisplay-alternative" hreflang="en">Free BetterDisplay alternative</a></p>
+        <p>© 2026 SimpleDisplay · Licensed under <a href="https://github.com/SamuelRioTz/SimpleDisplay/blob/main/LICENSE">GPL-3.0</a> · <a href="mailto:info@simpledisplay.app">info@simpledisplay.app</a> · Made for macOS · <a href="/turn-off-macbook-screen" hreflang="en">Turn off the MacBook screen</a> · <a href="/free-betterdisplay-alternative" hreflang="en">Free BetterDisplay alternative</a> · <a href="/privacy">Privacy</a></p>
+        <p>Mac, MacBook, Mac mini and macOS are trademarks of Apple Inc. SimpleDisplay is not affiliated with Apple or with the makers of BetterDisplay.</p>
     </div>
 </footer>
 

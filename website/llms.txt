@@ -8,10 +8,11 @@
 - [Español](https://simpledisplay.app/es/): the same page in Spanish
 - [Deutsch](https://simpledisplay.app/de/): the same page in German
 - [Turn off the MacBook screen with an external monitor](https://simpledisplay.app/turn-off-macbook-screen): steps, how to get it back, sleep and restart
-- [Free BetterDisplay alternative for macOS](https://simpledisplay.app/free-betterdisplay-alternative): feature comparison, and when BetterDisplay is the better choice
+- [SimpleDisplay vs BetterDisplay](https://simpledisplay.app/free-betterdisplay-alternative): feature comparison, and when BetterDisplay is the better choice
+- [Privacy](https://simpledisplay.app/privacy): what the app and this website do with data
 
 ## Project
 
 - [README](https://github.com/SamuelRioTz/SimpleDisplay#readme): usage and automation
-- [Download the DMG](https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg): latest release, signed and notarized
+- [Download the DMG](https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg): latest release, signed with a Developer ID and notarized
 - [Source code](https://github.com/SamuelRioTz/SimpleDisplay): GPL-3.0

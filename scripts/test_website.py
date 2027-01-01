@@ -21,6 +21,7 @@ TRANSLATED = ("es", "de")
 HOMES = ("/", "/es/", "/de/")
 GUIDE = "/turn-off-macbook-screen"
 COMPARISON = "/free-betterdisplay-alternative"
+PRIVACY = {"en": "/privacy", "es": "/es/privacy", "de": "/de/privacy"}
 NOT_FOUND = "/404"
 SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 STAYS_ON = {
@@ -380,6 +381,54 @@ class ComparisonTest(unittest.TestCase):
     def test_says_betterdisplay_covers_more_and_when_to_choose_it(self):
         self.assertIn("the free part of BetterDisplay covers much more than SimpleDisplay does", self.text)
         self.assertIn("<h2>When BetterDisplay is the better choice</h2>", self.text)
+
+class LegalTest(unittest.TestCase):
+    APPLE_ENDORSEMENT = re.compile(
+        r"(notari[sz]\w*|signed|firmad\w+|signiert)[^.<]{0,40}?\b(by|por|von) Apple"
+        r"|\b(by|por|von) Apple (notari|signiert)|malware",
+        re.IGNORECASE)
+    TRADEMARK = {
+        "en": "Mac, MacBook, Mac mini and macOS are trademarks of Apple Inc.",
+        "es": "Mac, MacBook, Mac mini y macOS son marcas comerciales de Apple Inc.",
+        "de": "Mac, MacBook, Mac mini und macOS sind Marken der Apple Inc.",
+    }
+    COUNTDOWN = {"en": "unless you click Keep off", "es": "salvo que pulses Mantener apagado",
+                 "de": "auf „Ausgeschaltet lassen“ klickst"}
+
+    def setUp(self):
+        self.pages = {url_of(path): PageParser(path) for path in sorted(SITE.rglob("*.html"))}
+
+    def test_nothing_says_apple_checked_the_app(self):
+        files = [*SITE.rglob("*.html"), SITE / "llms.txt", ROOT / "README.md"]
+        for path in files:
+            with self.subTest(path.relative_to(ROOT).as_posix()):
+                self.assertNotRegex(path.read_text(encoding="utf-8"), self.APPLE_ENDORSEMENT)
+
+    def test_every_page_has_the_trademark_line_and_its_privacy_link(self):
+        for url, page in self.pages.items():
+            with self.subTest(url):
+                footer = file_of(url).read_text(encoding="utf-8").split("<footer>")[1]
+                self.assertIn(self.TRADEMARK[page.lang], footer)
+                self.assertIn(f'href="{PRIVACY[page.lang]}"', footer)
+        self.assertIn(self.TRADEMARK["en"], (ROOT / "README.md").read_text(encoding="utf-8"))
+
+    def test_privacy_exists_in_every_language(self):
+        for language, url in PRIVACY.items():
+            with self.subTest(url):
+                self.assertEqual(self.pages[url].lang, language)
+                self.assertEqual(set(self.pages[url].alternates), {"en", "es", "de", "x-default"})
+
+    def test_recovery_text_is_next_to_the_main_download(self):
+        downloads = {url: ("en", "<h2>Download</h2>") for url in (GUIDE, COMPARISON)}
+        downloads.update({url: (language, 'id="get-started"') for language, url in zip(("en", "es", "de"), HOMES)})
+        for url, (language, start) in downloads.items():
+            with self.subTest(url):
+                section = file_of(url).read_text(encoding="utf-8").split(start)[1].split("</section>")[0]
+                section = section.split("</main>")[0]
+                self.assertIn(self.COUNTDOWN[language], section)
+                self.assertIn("GPL-3.0", section)
+        top = (ROOT / "README.md").read_text(encoding="utf-8").split("\n---\n")[0]
+        self.assertIn("unless you click **Keep off**", top)
 
 
 if __name__ == "__main__":

@@ -60,7 +60,7 @@
     <div class="container">
         <div class="hero-badge">Open Source · GPL-3.0 · macOS 14+</div>
         <h1 style="text-wrap:balance;"><span>Schalte einen Mac-Bildschirm aus, ohne ihn abzustecken.</span><br><span class="grad">Füge virtuelle Bildschirme hinzu. Kostenlos.</span></h1>
-        <p>Eine Menüleisten-App für macOS 14 oder neuer. Lass mindestens einen Bildschirm an, ob echt oder virtuell. Signiert und von Apple notarisiert.</p>
+        <p>Eine Menüleisten-App für macOS 14 oder neuer. Lass mindestens einen Bildschirm an, ob echt oder virtuell. Mit Developer ID signiert und notarisiert.</p>
         <div class="hero-cta">
             <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -148,12 +148,12 @@
 <section class="features" id="safety">
     <div class="container">
         <div class="section-label">Sicherheit</div>
-        <h2 class="section-title">Warum du die App bedenkenlos öffnen kannst</h2>
+        <h2 class="section-title">Bevor du sie installierst</h2>
         <p class="section-desc">Wer sie signiert, was sie tut und wie du deinen Bildschirm zurückbekommst.</p>
         <div class="feature-grid">
             <div class="feature-card">
                 <h3>Signiert und notarisiert</h3>
-                <p>Die App ist mit einer Developer ID signiert und von Apple notarisiert. Die Notarisierung ist ein automatischer Malware-Scan, keine Prüfung der App.</p>
+                <p>Die App ist mit einer Developer ID signiert und notarisiert. Du lädst sie aus den GitHub Releases des Projekts herunter.</p>
             </div>
             <div class="feature-card">
                 <h3>Quelloffen</h3>
@@ -334,8 +334,9 @@
                 <p>Lade das neueste DMG von GitHub Releases herunter. Öffne es, ziehe es zu Programme und fertig.</p>
                 <div style="background:#0D0D14;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;">
                     <p style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;">Erster Start</p>
-                    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.6;">Seit v1.6.1 ist die App mit einer Developer ID signiert und von Apple notarisiert, sie öffnet sich also wie jede andere App. Ältere Builds wurden beim ersten Start blockiert: gehe zu <strong style="color:var(--text);">Systemeinstellungen → Datenschutz & Sicherheit</strong> und klicke einmal auf <strong style="color:var(--text);">Dennoch öffnen</strong>.</p>
+                    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.6;">Seit v1.6.1 ist die App mit einer Developer ID signiert und notarisiert, sie öffnet sich also wie jede andere App. Ältere Builds wurden beim ersten Start blockiert: gehe zu <strong style="color:var(--text);">Systemeinstellungen → Datenschutz & Sicherheit</strong> und klicke einmal auf <strong style="color:var(--text);">Dennoch öffnen</strong>.</p>
                 </div>
+                <p style="flex:0;font-size:12px;margin-bottom:16px;">Wenn du Bildschirme ausschaltest, kannst du ohne Bild dastehen. Schaltest du im Menü den letzten sichtbaren Bildschirm aus, beginnt ein 15-Sekunden-Countdown, der ihn wieder einschaltet, sofern du nicht auf „Ausgeschaltet lassen“ klickst. Danach holt ihn Abmelden oder Neustarten zurück, aber SimpleDisplay wendet deine Auswahl beim Start erneut an. Bereitgestellt ohne Mängelgewähr und ohne Garantie (GPL-3.0).</p>
                 <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary" style="justify-content:center;">
                     <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
                     <span>Neueste Version herunterladen</span>
@@ -385,7 +386,7 @@
             </div>
             <div class="feature-card">
                 <h3>Kann ich die App bedenkenlos öffnen?</h3>
-                <p>Sie ist mit einer Developer ID signiert und von Apple notarisiert. Sie nutzt private Apple-APIs, deshalb ist sie nicht im Mac App Store, und ein künftiges macOS kann sie unbrauchbar machen.</p>
+                <p>Der Quellcode ist öffentlich, du kannst ihn also lesen oder selbst kompilieren, und der Download kommt aus den GitHub Releases des Projekts. Die App stellt keine Netzwerkanfragen. Sie nutzt private Apple-APIs, deshalb ist sie nicht im Mac App Store, und ein künftiges macOS kann sie unbrauchbar machen.</p>
             </div>
             <div class="feature-card">
                 <h3>Verbindet sich die App mit dem Internet?</h3>
@@ -470,7 +471,8 @@
 
 <footer>
     <div class="container">
-        <p>© 2026 SimpleDisplay · Lizenziert unter <a href="https://github.com/SamuelRioTz/SimpleDisplay/blob/main/LICENSE">GPL-3.0</a> · <a href="mailto:info@simpledisplay.app">info@simpledisplay.app</a> · Gemacht für macOS · <a href="/turn-off-macbook-screen" hreflang="en">MacBook-Bildschirm ausschalten (auf Englisch)</a> · <a href="/free-betterdisplay-alternative" hreflang="en">Kostenlose BetterDisplay-Alternative (auf Englisch)</a></p>
+        <p>© 2026 SimpleDisplay · Lizenziert unter <a href="https://github.com/SamuelRioTz/SimpleDisplay/blob/main/LICENSE">GPL-3.0</a> · <a href="mailto:info@simpledisplay.app">info@simpledisplay.app</a> · Gemacht für macOS · <a href="/turn-off-macbook-screen" hreflang="en">MacBook-Bildschirm ausschalten (auf Englisch)</a> · <a href="/free-betterdisplay-alternative" hreflang="en">Kostenlose BetterDisplay-Alternative (auf Englisch)</a> · <a href="/de/privacy">Datenschutz</a></p>
+        <p>Mac, MacBook, Mac mini und macOS sind Marken der Apple Inc. SimpleDisplay steht in keiner Verbindung zu Apple oder zu den Entwicklern von BetterDisplay.</p>
     </div>
 </footer>
 

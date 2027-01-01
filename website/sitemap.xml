@@ -27,4 +27,25 @@
   <url>
     <loc>https://simpledisplay.app/free-betterdisplay-alternative</loc>
   </url>
+  <url>
+    <loc>https://simpledisplay.app/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://simpledisplay.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://simpledisplay.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://simpledisplay.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://simpledisplay.app/privacy"/>
+  </url>
+  <url>
+    <loc>https://simpledisplay.app/es/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://simpledisplay.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://simpledisplay.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://simpledisplay.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://simpledisplay.app/privacy"/>
+  </url>
+  <url>
+    <loc>https://simpledisplay.app/de/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://simpledisplay.app/privacy"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://simpledisplay.app/es/privacy"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://simpledisplay.app/de/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://simpledisplay.app/privacy"/>
+  </url>
 </urlset>

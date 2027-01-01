@@ -30,6 +30,7 @@ PAGES = (
     Page("home.html", "index.html", ("en", "es", "de")),
     Page("turn-off-macbook-screen.html", "turn-off-macbook-screen.html", ("en",)),
     Page("free-betterdisplay-alternative.html", "free-betterdisplay-alternative.html", ("en",)),
+    Page("privacy.html", "privacy.html", ("en", "es", "de")),
     Page("404.html", "404.html", ("en",), indexed=False),
 )
 
@@ -74,11 +75,13 @@ def language_switcher(page, current):
 
 def page_values(page, language):
     home = next(p for p in PAGES if p.output == "index.html")
+    privacy = next(p for p in PAGES if p.output == "privacy.html")
     return {
         "lang": language,
         "og_locale": OG_LOCALES[language],
         "page_url": BASE_URL + url_path(page, language),
         "home_path": url_path(home, language),
+        "privacy_path": url_path(privacy, language if language in privacy.languages else DEFAULT_LANGUAGE),
         "alternate_links": "\n".join(
             f'    <link rel="alternate" hreflang="{code}" href="{url}">' for code, url in alternates(page)),
         "language_switcher": language_switcher(page, language),
