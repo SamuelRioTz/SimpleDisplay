@@ -1,0 +1,14 @@
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: bingbot
+User-agent: OAI-SearchBot
+User-agent: GPTBot
+User-agent: PerplexityBot
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+User-agent: CCBot
+User-agent: *
+Allow: /
+
+Sitemap: https://simpledisplay.app/sitemap.xml

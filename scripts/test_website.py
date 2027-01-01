@@ -12,6 +12,7 @@ import xml.etree.ElementTree as ElementTree
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from urllib.robotparser import RobotFileParser
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "website"
@@ -88,6 +89,29 @@ def file_of(url_path):
 def generated_files(site):
     return {path.relative_to(site).as_posix(): path.read_bytes()
             for path in [*site.rglob("*.html"), *site.glob("sitemap.xml")]}
+
+
+class CrawlerFilesTest(unittest.TestCase):
+    CRAWLERS = ("Googlebot", "Google-Extended", "bingbot", "OAI-SearchBot", "GPTBot", "PerplexityBot",
+                "Applebot", "Applebot-Extended", "DuckAssistBot", "CCBot", "*")
+
+    def test_robots_lets_every_listed_crawler_in_and_names_the_sitemap(self):
+        lines = (SITE / "robots.txt").read_text(encoding="utf-8").splitlines()
+        self.assertEqual(lines[:len(self.CRAWLERS)], [f"User-agent: {name}" for name in self.CRAWLERS])
+        robots = RobotFileParser()
+        robots.parse(lines)
+        for name in self.CRAWLERS:
+            with self.subTest(name):
+                self.assertTrue(robots.can_fetch(name, BASE_URL + "/"))
+        self.assertEqual(robots.site_maps(), [BASE_URL + "/sitemap.xml"])
+
+    def test_llms_links_to_this_site_resolve_to_files(self):
+        text = (SITE / "llms.txt").read_text(encoding="utf-8")
+        links = re.findall(re.escape(BASE_URL) + r"[^)\s]*", text)
+        self.assertTrue(links)
+        for link in links:
+            with self.subTest(link):
+                self.assertTrue(file_of(urlsplit(link).path).is_file(), "no such file")
 
 
 class SiteCopy:

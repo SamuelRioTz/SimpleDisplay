@@ -1,0 +1,15 @@
+# SimpleDisplay
+
+> Free, open-source (GPL-3.0) menu bar app for macOS 14 or later that turns off a Mac screen without unplugging it and adds virtual displays. Turning a screen off needs another display to stay on, real or virtual.
+
+## Website
+
+- [Home](https://simpledisplay.app/): features, safety, automation and known limitations
+- [Español](https://simpledisplay.app/es/): the same page in Spanish
+- [Deutsch](https://simpledisplay.app/de/): the same page in German
+
+## Project
+
+- [README](https://github.com/SamuelRioTz/SimpleDisplay#readme): usage and automation
+- [Download the DMG](https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg): latest release, signed and notarized
+- [Source code](https://github.com/SamuelRioTz/SimpleDisplay): GPL-3.0
