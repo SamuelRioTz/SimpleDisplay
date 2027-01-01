@@ -29,7 +29,7 @@
     <key>LSMinimumSystemVersion</key>
     <string>14.0</string>
     <key>NSHumanReadableCopyright</key>
-    <string>Copyright 2024-2026 SimpleDisplay. All rights reserved.</string>
+    <string>Copyright 2024-2026 Samuel Rioja and contributors. Licensed under the GNU GPL v3.0.</string>
     <key>CFBundleURLTypes</key>
     <array>
         <dict>
