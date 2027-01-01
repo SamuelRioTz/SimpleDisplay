@@ -94,4 +94,8 @@ The git tag is the single source of truth for the version (`git describe`).
 
 ## License
 
-By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).
+SimpleDisplay is distributed under the [GNU General Public License v3.0](LICENSE).
+
+By contributing, you agree to license your contribution under the
+[MIT License](https://opensource.org/license/mit). It is then distributed as part of SimpleDisplay
+under the GPL-3.0, and the MIT License also allows it to be used under other terms.
