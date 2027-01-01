@@ -17,6 +17,14 @@ SITE = ROOT / "website"
 BASE_URL = "https://simpledisplay.app"
 TRANSLATED = ("es", "de")
 SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
+STAYS_ON = {
+    "en": "Keep at least one display on, real or virtual.",
+    "es": "Deja al menos una pantalla encendida, real o virtual.",
+    "de": "Lass mindestens einen Bildschirm an, ob echt oder virtuell.",
+}
+ANY_DISPLAY = re.compile(
+    r"any (Mac )?display|cualquier (pantalla|monitor)|(jede|beliebige)[mnrs]? (Mac-)?(Bildschirm|Display)",
+    re.IGNORECASE)
 
 
 class PageParser(HTMLParser):
@@ -210,6 +218,21 @@ class PagesTest(unittest.TestCase):
             with self.subTest(url):
                 text = file_of(url).read_text(encoding="utf-8")
                 self.assertNotIn("i18n", text)
+
+    def test_no_page_promises_any_display(self):
+        for url in self.pages:
+            with self.subTest(url):
+                self.assertNotRegex(file_of(url).read_text(encoding="utf-8"), ANY_DISPLAY)
+
+    def test_each_home_states_the_condition_and_macos_version(self):
+        for language, sentence in STAYS_ON.items():
+            with self.subTest(language):
+                texts = json.loads((SITE / "l10n" / f"{language}.json").read_text(encoding="utf-8"))
+                url = "/" if language == "en" else f"/{language}/"
+                subtitle = texts["hero_subtitle"]
+                self.assertIn(sentence, subtitle)
+                self.assertIn("macOS 14", subtitle)
+                self.assertIn(f"<p>{subtitle}</p>", file_of(url).read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

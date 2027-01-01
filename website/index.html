@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SimpleDisplay — Open-source display management for macOS</title>
-    <meta name="description" content="Free, open-source macOS menu bar app for managing displays and creating virtual monitors. Under 2 MB to download, scriptable from the terminal.">
+    <title>SimpleDisplay: turn off a Mac screen, add virtual displays</title>
+    <meta name="description" content="Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed and notarized by Apple.">
     <link rel="canonical" href="https://simpledisplay.app/">
     <link rel="alternate" hreflang="en" href="https://simpledisplay.app/">
     <link rel="alternate" hreflang="es" href="https://simpledisplay.app/es/">
@@ -15,15 +15,15 @@
     <meta property="og:url" content="https://simpledisplay.app/">
     <meta property="og:locale" content="en_US">
     <meta property="og:site_name" content="SimpleDisplay">
-    <meta property="og:title" content="SimpleDisplay — Open-source display management for macOS">
-    <meta property="og:description" content="Free, open-source macOS menu bar app for managing displays and creating virtual monitors. Under 2 MB to download, scriptable from the terminal.">
+    <meta property="og:title" content="SimpleDisplay: turn off a Mac screen, add virtual displays">
+    <meta property="og:description" content="Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed and notarized by Apple.">
     <meta property="og:image" content="https://simpledisplay.app/assets/logo.png">
     <meta property="og:image:width" content="512">
     <meta property="og:image:height" content="512">
     <meta property="og:image:alt" content="SimpleDisplay logo">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="SimpleDisplay — Open-source display management for macOS">
-    <meta name="twitter:description" content="Free, open-source macOS menu bar app for managing displays and creating virtual monitors. Under 2 MB to download, scriptable from the terminal.">
+    <meta name="twitter:title" content="SimpleDisplay: turn off a Mac screen, add virtual displays">
+    <meta name="twitter:description" content="Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed and notarized by Apple.">
     <meta name="twitter:image" content="https://simpledisplay.app/assets/logo.png">
     <link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
     <link rel="icon" type="image/x-icon" href="/favicon.ico">
@@ -58,8 +58,8 @@
 <section class="hero">
     <div class="container">
         <div class="hero-badge">Open Source · GPL-3.0 · macOS 14+</div>
-        <h1><span>Your displays,</span><br><span class="grad">under control.</span></h1>
-        <p>A lightweight, open-source macOS menu bar app for managing displays and <strong style="color:var(--text)">creating virtual monitors</strong>.</p>
+        <h1 style="text-wrap:balance;"><span>Turn off a Mac screen without unplugging it.</span><br><span class="grad">Add virtual displays. Free.</span></h1>
+        <p>A menu bar app for macOS 14 or later. Keep at least one display on, real or virtual. Signed and notarized by Apple.</p>
         <div class="hero-cta">
             <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary">
                 <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
@@ -103,7 +103,7 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
                 </div>
                 <h3>Enable / Disable Displays</h3>
-                <p>Turn monitors off for real: they go dark and leave the desktop, and come back with one click. Prefer to keep one on? Mirror it onto the main display instead. A 15-second countdown protects your last visible screen.</p>
+                <p>Turn monitors off for real: they go dark and leave the desktop, and come back with one click. Keep at least one display on, real or virtual. Prefer to keep one on? Mirror it onto the main display instead. A 15-second countdown protects your last visible screen.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon">
@@ -124,14 +124,14 @@
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
                 </div>
                 <h3>Resolution &amp; Zoom</h3>
-                <p>Pick the resolution and zoom of any display from its row: Retina &quot;looks like&quot; sizes, native sizes and refresh rates. Virtual displays can be Retina and remember the mode you choose.</p>
+                <p>Pick the resolution and zoom of each display from its row: Retina &quot;looks like&quot; sizes, native sizes and refresh rates. Virtual displays can be Retina and remember the mode you choose.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon" style="background:rgba(0,184,148,0.1);color:var(--green);">
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>
                 </div>
-                <h3>Sleep / Wake Safe</h3>
-                <p>Automatically handles display state across sleep cycles. Your setup is restored without manual intervention.</p>
+                <h3>After sleep</h3>
+                <p>After your Mac wakes, SimpleDisplay re-applies your disabled, mirrored and main display choices.</p>
             </div>
             <div class="feature-card">
                 <div class="feature-icon" style="background:rgba(0,184,148,0.1);color:var(--green);">
@@ -144,21 +144,51 @@
     </div>
 </section>
 
+<section class="features" id="safety">
+    <div class="container">
+        <div class="section-label">Safety</div>
+        <h2 class="section-title">Why it is safe to open</h2>
+        <p class="section-desc">Who signed it, what it does and how you get your screen back.</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>Signed and notarized</h3>
+                <p>The app is signed with a Developer ID and notarized by Apple. Notarization is an automated malware scan, not a review of the app.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Open source</h3>
+                <p>GPL-3.0. Read or build the <a href="https://github.com/SamuelRioTz/SimpleDisplay" style="color:var(--blue);text-decoration:none;">code on GitHub</a>.</p>
+            </div>
+            <div class="feature-card">
+                <h3>No network requests</h3>
+                <p>The app makes no network requests and has no third-party dependencies. Its links open in your browser or mail app.</p>
+            </div>
+            <div class="feature-card">
+                <h3>Private Apple APIs</h3>
+                <p>Public frameworks can&#x27;t turn a display off or create a virtual one, so SimpleDisplay uses private Apple APIs. That keeps it out of the Mac App Store, and a future macOS may break it.</p>
+            </div>
+            <div class="feature-card">
+                <h3>If something goes wrong</h3>
+                <p>Turn off the last screen you can see and a 15-second countdown turns it back on unless you click Keep off. Logging out or restarting brings every display back; SimpleDisplay applies your choice again when it launches.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
 <section class="vd" id="virtual-displays">
     <div class="container">
         <div class="vd-grid">
             <div class="vd-content">
                 <div class="section-label" style="text-align:left;">Virtual Displays</div>
                 <h2><span>Real monitors, </span><span class="grad">created in software</span></h2>
-                <p>macOS limits resolution when no physical monitor is connected. SimpleDisplay creates virtual displays that the system treats as real screens — perfect for remote access, testing, and headless setups.</p>
+                <p>SimpleDisplay creates virtual displays that the system treats as real screens, from 100 to 8192 pixels per side and up to 240 Hz — for remote access and testing.</p>
                 <div class="vd-usecases">
                     <div class="vd-usecase">
                         <h4>Remote access</h4>
                         <p>Full resolution over any remote desktop. Works best with <a href="https://remotedisplay.app" style="color:var(--blue);text-decoration:none;">Remote Display</a>, our remote desktop for macOS whose virtual monitors resize to your window; also with Screen Sharing, VNC, Parsec, AnyDesk or TeamViewer.</p>
                     </div>
                     <div class="vd-usecase">
-                        <h4>Headless Macs</h4>
-                        <p>Run Mac minis and Mac Studios with no monitor attached at any resolution.</p>
+                        <h4>Remote Mac mini or Mac Studio</h4>
+                        <p>A virtual screen for a Mac mini or Mac Studio you reach remotely. SimpleDisplay is a menu bar app, so a user has to be logged in.</p>
                     </div>
                     <div class="vd-usecase">
                         <h4>Responsive testing</h4>
@@ -217,7 +247,7 @@
                 </div>
                 <div class="how-detail">
                     <h4>Why private APIs?</h4>
-                    <p>These capabilities aren&#x27;t available through public frameworks. SimpleDisplay can&#x27;t be distributed on the Mac App Store, but it can do things no App Store app can.</p>
+                    <p>These capabilities aren&#x27;t available through public frameworks. SimpleDisplay can&#x27;t be distributed on the Mac App Store, but it can do things the public frameworks don&#x27;t allow.</p>
                 </div>
             </div>
             <div>
@@ -248,10 +278,10 @@
             <div class="how-content">
                 <div class="section-label" style="text-align:left;">Automation</div>
                 <h2><span>Scriptable from </span><span class="grad">the terminal</span></h2>
-                <p>Every action is also a simpledisplay:// URL, and the simpledisplayctl command wraps them for shell scripts, Shortcuts, launchd agents, or an SSH session into a Mac with no monitor attached. The URL launches the app if it isn&#x27;t running, so there is no extra background process.</p>
+                <p>Most actions are also simpledisplay:// URLs, and the simpledisplayctl command wraps them for shell scripts, Shortcuts, launchd agents, or an SSH session into another Mac. The URL launches the app if it isn&#x27;t running, so there is no extra background process.</p>
                 <div class="how-detail">
                     <h4>Command line</h4>
-                    <p>Create, resize and remove virtual displays, and turn any display off, on or into a mirror, by name or ID with simpledisplayctl. Install it from a checkout with make cli-install.</p>
+                    <p>Create, resize and remove virtual displays, and turn displays off, on or into a mirror, by name or ID with simpledisplayctl. Install it from a checkout with make cli-install.</p>
                 </div>
                 <div class="how-detail">
                     <h4>URL scheme</h4>
@@ -274,7 +304,7 @@
                         <div class="terminal-dot"></div>
                     </div>
                     <div class="terminal-body">
-                        <span style="color:#555570"># virtual displays by name or id; turn any display off, on or into a mirror</span><br>
+                        <span style="color:#555570"># virtual displays by name or id; turn displays off, on or into a mirror</span><br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl create</span> --width 2732 --height 2048 --name <span style="color:var(--green)">"iPad Pro"</span> --hidpi<br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl reconfigure</span> --id 3 --width 1600 --height 1200<br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl remove</span> --name <span style="color:var(--green)">"iPad Pro"</span><br>
@@ -283,7 +313,7 @@
                         <span style="color:#555570"># the same actions as URLs, from anything that can open one</span><br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">open</span> <span style="color:var(--blue)">"simpledisplay://disable?name=J560T09"</span><br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">open</span> <span style="color:var(--blue)">"simpledisplay://status"</span> <span style="color:#555570"># &rarr; /tmp/simpledisplay-status.json</span><br><br>
-                        <span style="color:#555570"># drive a headless Mac over SSH</span><br>
+                        <span style="color:#555570"># drive another Mac over SSH</span><br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">ssh</span> user@mac <span style="color:var(--green)">"simpledisplayctl create --width 1920 --height 1080 --name Remote"</span>
                     </div>
                 </div>
@@ -358,6 +388,10 @@
             <div class="limitation-item">
                 <svg class="lim-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
                 <p>Virtual displays can&#x27;t be mirror sources: on macOS 26 that crashes the window server, so SimpleDisplay refuses it. Mirror a physical display onto a virtual one instead.</p>
+            </div>
+            <div class="limitation-item">
+                <svg class="lim-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                <p>Your only display cannot be turned off: another one, real or virtual, has to stay on.</p>
             </div>
         </div>
     </div>

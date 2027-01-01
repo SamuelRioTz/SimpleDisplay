@@ -30,7 +30,7 @@
 <section class="hero">
     <div class="container">
         <div class="hero-badge">{{hero_badge}}</div>
-        <h1><span>{{hero_title_1}}</span><br><span class="grad">{{hero_title_2}}</span></h1>
+        <h1 style="text-wrap:balance;"><span>{{hero_title_1}}</span><br><span class="grad">{{hero_title_2}}</span></h1>
         <p>{{{hero_subtitle}}}</p>
         <div class="hero-cta">
             <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary">
@@ -111,6 +111,36 @@
                 </div>
                 <h3>{{feat_color_title}}</h3>
                 <p>{{feat_color_desc}}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="safety">
+    <div class="container">
+        <div class="section-label">{{safety_label}}</div>
+        <h2 class="section-title">{{safety_title}}</h2>
+        <p class="section-desc">{{safety_desc}}</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>{{safety_signed_title}}</h3>
+                <p>{{safety_signed_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{safety_source_title}}</h3>
+                <p>{{{safety_source_desc}}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{safety_network_title}}</h3>
+                <p>{{safety_network_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{safety_private_title}}</h3>
+                <p>{{safety_private_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{safety_recovery_title}}</h3>
+                <p>{{safety_recovery_desc}}</p>
             </div>
         </div>
     </div>
@@ -246,7 +276,7 @@
                         <div class="terminal-dot"></div>
                     </div>
                     <div class="terminal-body">
-                        <span style="color:#555570"># virtual displays by name or id; turn any display off, on or into a mirror</span><br>
+                        <span style="color:#555570"># virtual displays by name or id; turn displays off, on or into a mirror</span><br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl create</span> --width 2732 --height 2048 --name <span style="color:var(--green)">"iPad Pro"</span> --hidpi<br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl reconfigure</span> --id 3 --width 1600 --height 1200<br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl remove</span> --name <span style="color:var(--green)">"iPad Pro"</span><br>
@@ -255,7 +285,7 @@
                         <span style="color:#555570"># the same actions as URLs, from anything that can open one</span><br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">open</span> <span style="color:var(--blue)">"simpledisplay://disable?name=J560T09"</span><br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">open</span> <span style="color:var(--blue)">"simpledisplay://status"</span> <span style="color:#555570"># &rarr; /tmp/simpledisplay-status.json</span><br><br>
-                        <span style="color:#555570"># drive a headless Mac over SSH</span><br>
+                        <span style="color:#555570"># drive another Mac over SSH</span><br>
                         <span style="color:var(--muted)">$</span> <span style="color:var(--text)">ssh</span> user@mac <span style="color:var(--green)">"simpledisplayctl create --width 1920 --height 1080 --name Remote"</span>
                     </div>
                 </div>
@@ -330,6 +360,10 @@
             <div class="limitation-item">
                 <svg class="lim-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
                 <p>{{lim_5}}</p>
+            </div>
+            <div class="limitation-item">
+                <svg class="lim-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                <p>{{lim_6}}</p>
             </div>
         </div>
     </div>
