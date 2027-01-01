@@ -240,9 +240,13 @@ class PagesTest(unittest.TestCase):
         self.assertIn("/", page.links)
         self.assertEqual([url for url, other in self.pages.items() if other.robots], [NOT_FOUND])
 
-    def test_firebase_serves_extensionless_urls(self):
-        hosting = json.loads((ROOT / "firebase.json").read_text(encoding="utf-8"))["hosting"]
-        self.assertIs(hosting["cleanUrls"], True)
+    def test_wrangler_publishes_the_site_on_its_domain_without_the_source_texts(self):
+        # Kept free of comments so that the json module can read it.
+        config = json.loads((ROOT / "wrangler.jsonc").read_text(encoding="utf-8"))
+        self.assertEqual(config["assets"], {"directory": "./website", "html_handling": "auto-trailing-slash",
+                                            "not_found_handling": "404-page"})
+        self.assertEqual(config["routes"], [{"pattern": urlsplit(BASE_URL).netloc, "custom_domain": True}])
+        self.assertIn("l10n/", (SITE / ".assetsignore").read_text(encoding="utf-8").splitlines())
 
     def test_no_internal_link_ends_in_html(self):
         for url, page in self.pages.items():

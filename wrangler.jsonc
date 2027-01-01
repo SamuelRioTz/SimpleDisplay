@@ -1,0 +1,14 @@
+{
+  "name": "simpledisplay-website",
+  "compatibility_date": "2026-12-31",
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": {
+    "directory": "./website",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    { "pattern": "simpledisplay.app", "custom_domain": true }
+  ]
+}

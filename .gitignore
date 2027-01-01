@@ -17,7 +17,5 @@ DerivedData/
 *.p12
 *.keychain-db
 
-# Firebase
-.firebase/
-.firebaserc
-firebase-debug.log
+# Wrangler
+.wrangler/
