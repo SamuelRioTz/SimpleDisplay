@@ -75,11 +75,9 @@ final class DisplayManagerViewModel {
     /// page can send one — so by default it may not turn off the last visible
     /// display without the revert countdown. Users who drive this Mac from a
     /// remote session can enable it in Settings, accepting that trade-off.
-    static let allowHeadlessURLDisableKey = "com.simpledisplay.allowHeadlessURLDisable"
-
     var allowHeadlessURLDisable: Bool {
-        get { UserDefaults.standard.bool(forKey: Self.allowHeadlessURLDisableKey) }
-        set { UserDefaults.standard.set(newValue, forKey: Self.allowHeadlessURLDisableKey) }
+        get { HeadlessGate.isURLDisableAllowed(in: .standard) }
+        set { UserDefaults.standard.set(newValue, forKey: HeadlessGate.allowURLDisableKey) }
     }
 
     /// Countdown shown after the last visible display was turned off.
@@ -435,12 +433,12 @@ final class DisplayManagerViewModel {
                 // online list (both in-session and across an app restart).
                 if let uuid {
                     disabledGhosts[uuid] = display.asDisabledGhost()
-                    // Only a confirmed headless disable may be re-applied on launch.
+                    let outcome = HeadlessGate.outcome(leavesNoVisibleDisplay: goesHeadless, isConfirmed: headless)
                     statePersistence.recordDisabled(
                         uuid: uuid, id: display.id, name: display.name,
-                        headless: goesHeadless && headless, lastMode: display.currentMode
+                        headless: outcome.persistsConfirmed, lastMode: display.currentMode
                     )
-                    if goesHeadless && !headless {
+                    if outcome.startsCountdown {
                         startHeadlessCountdown(uuid: uuid, id: display.id, name: display.name)
                     }
                 }
@@ -507,13 +505,11 @@ final class DisplayManagerViewModel {
 
     // MARK: - Headless Countdown
 
-    private static let headlessCountdownSeconds = 15
-
     private func startHeadlessCountdown(uuid: String, id: CGDirectDisplayID, name: String) {
         headlessTask?.cancel()
-        headlessPending = HeadlessPending(uuid: uuid, id: id, name: name, secondsLeft: Self.headlessCountdownSeconds)
+        headlessPending = HeadlessPending(uuid: uuid, id: id, name: name, secondsLeft: HeadlessGate.countdownSeconds)
         headlessTask = Task { [weak self] in
-            for _ in 0..<Self.headlessCountdownSeconds {
+            for _ in 0..<HeadlessGate.countdownSeconds {
                 try? await Task.sleep(for: .seconds(1))
                 guard !Task.isCancelled, let self, self.headlessPending != nil else { return }
                 self.headlessPending?.secondsLeft -= 1
@@ -897,7 +893,7 @@ final class DisplayManagerViewModel {
             // Otherwise the last visible display keeps the 15 s revert
             // countdown, so a drive-by `simpledisplay://disable?...&headless=true`
             // cannot black out the only screen.
-            let confirmedHeadless = headless && allowHeadlessURLDisable
+            let confirmedHeadless = HeadlessGate.confirmsURLRequest(headlessRequested: headless, defaults: .standard)
             if display.isActive != enabled {
                 toggleDisplay(display, headless: confirmedHeadless)
             }
