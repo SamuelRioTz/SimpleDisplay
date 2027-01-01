@@ -979,6 +979,7 @@ final class DisplayManagerViewModel {
                 try StatusSnapshotFile.write(data)
             } catch {
                 logger.error("Failed to write status snapshot: \(error.localizedDescription)")
+                errorMessage = "Could not write \(StatusSnapshotFile.defaultPath): \(error.localizedDescription)"
             }
         }
     }
