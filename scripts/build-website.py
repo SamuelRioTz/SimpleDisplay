@@ -26,9 +26,11 @@ class Page(NamedTuple):
     indexed: bool = True
 
 
+# Left out of PAGES until its steps are tested on a real MacBook; adding GUIDE there publishes it.
+GUIDE = Page("turn-off-macbook-screen.html", "turn-off-macbook-screen.html", ("en",))
+
 PAGES = (
     Page("home.html", "index.html", ("en", "es", "de")),
-    Page("turn-off-macbook-screen.html", "turn-off-macbook-screen.html", ("en",)),
     Page("free-betterdisplay-alternative.html", "free-betterdisplay-alternative.html", ("en",)),
     Page("privacy.html", "privacy.html", ("en", "es", "de")),
     Page("404.html", "404.html", ("en",), indexed=False),
@@ -86,6 +88,13 @@ def page_values(page, language):
             f'    <link rel="alternate" hreflang="{code}" href="{url}">' for code, url in alternates(page)),
         "language_switcher": language_switcher(page, language),
     }
+
+
+def guide_link(texts):
+    if GUIDE not in PAGES:
+        return ""
+    url = url_path(GUIDE, DEFAULT_LANGUAGE)
+    return f'<a href="{url}" hreflang="{DEFAULT_LANGUAGE}">{html.escape(texts["footer_guide"])}</a> · '
 
 
 def structured_data(page, language, texts):
@@ -156,13 +165,14 @@ def build():
     errors = []
     translations = load_translations(errors)
     outputs = {"sitemap.xml": sitemap()}
-    used_keys = set()
+    used_keys = {"footer_guide"}  # read by guide_link, even while GUIDE is unpublished
     for page in PAGES:
         template = read_template(page.source)
         used_keys.update(raw or escaped for raw, escaped in PLACEHOLDER.findall(template))
         for language in page.languages:
             texts_of_page = translations[language]
-            values = {**texts_of_page, **page_values(page, language)}
+            values = {**texts_of_page, **page_values(page, language),
+                      "guide_link": guide_link(texts_of_page)}
             if "meta_description" in texts_of_page:
                 values["structured_data"] = structured_data(page, language, texts_of_page)
             document = render(template, values, f"{language}: {page.source}", errors)
