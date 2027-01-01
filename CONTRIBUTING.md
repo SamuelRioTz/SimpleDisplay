@@ -77,7 +77,11 @@ The git tag is the single source of truth for the version (`git describe`).
    notarizes and staples the app and the DMG, and replaces the workflow's DMG on the
    release (`gh release upload --clobber`). `spctl` must report
    `source=Notarized Developer ID`.
-4. Write the release notes by hand (`gh release edit vX.Y.Z --notes-file ...`); the
+4. Update the Homebrew cask: in a checkout of
+   [SamuelRioTz/homebrew-tap](https://github.com/SamuelRioTz/homebrew-tap), run
+   `scripts/update-cask.sh X.Y.Z <tap>/Casks/simpledisplay.rb` from this repository,
+   then commit and push in the tap. The script refuses a DMG that is not notarized.
+5. Write the release notes by hand (`gh release edit vX.Y.Z --notes-file ...`); the
    generated ones are empty because commits land on `main` without pull requests.
 
 ## Guidelines
