@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Checks the generated website. Usage: python3 scripts/test_website.py"""
 import json
+import re
 import shutil
 import subprocess
 import sys
@@ -193,6 +194,16 @@ class PagesTest(unittest.TestCase):
                     self.assertTrue(file_of(path).is_file(), "no such file")
                     if target.fragment:
                         self.assertIn(target.fragment, self.pages[path].ids)
+
+    def test_only_script_is_the_analytics_beacon_at_the_end_of_the_body(self):
+        beacon = (ROOT / "website-src" / "partials" / "scripts.html").read_text(encoding="utf-8").strip()
+        self.assertIn("static.cloudflareinsights.com/beacon.min.js", beacon)
+        for url in self.pages:
+            with self.subTest(url):
+                text = file_of(url).read_text(encoding="utf-8")
+                self.assertEqual(len(re.findall(r"<script[^>]*\ssrc=", text)), 1)
+                self.assertTrue(text.rstrip().removesuffix("</html>").rstrip()
+                                .removesuffix("</body>").rstrip().endswith(beacon))
 
     def test_no_page_references_client_side_translation(self):
         for url in self.pages:
