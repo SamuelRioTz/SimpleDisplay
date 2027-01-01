@@ -5,7 +5,13 @@
 <h1 align="center">SimpleDisplay</h1>
 
 <p align="center">
-  A lightweight macOS menu bar app for managing displays and creating virtual monitors.
+  Free, open-source macOS menu bar app to turn off a Mac screen without unplugging it and to add virtual displays.
+  Keep at least one display on, real or virtual. Requires macOS 14 or later.
+</p>
+
+<p align="center">
+  <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg"><strong>Download SimpleDisplay.dmg</strong></a> (signed and notarized) &middot;
+  <a href="https://simpledisplay.app">simpledisplay.app</a>
 </p>
 
 <p align="center">
@@ -17,6 +23,20 @@
 
 ---
 
+## Free way to turn off your MacBook screen
+
+Yes, without closing the lid, as long as another display, real or virtual, stays on: flip the MacBook screen's toggle in the menu bar.
+Your only display cannot be turned off; add a virtual one and it can, guarded by a 15 s countdown that turns it back on unless you click **Keep off**.
+
+To get the screen back, flip its toggle again, or log out or restart (see below for what happens when the app launches again).
+
+## Why it is safe
+
+- Signed with a Developer ID and notarized by Apple (an automated malware scan)
+- Open source, with no third-party dependencies, and the app makes no network requests
+- Uses private Apple APIs: it is not on the Mac App Store and a future macOS version may break it
+- Turning off your last visible screen starts the countdown; logout or restart brings every display back, and SimpleDisplay re-applies your saved choices when it launches (including a confirmed **Keep off**)
+
 ## Features
 
 - **Enable/Disable displays** — turn monitors off for real (they go dark and leave the desktop) and back on, without unplugging them
@@ -25,7 +45,7 @@
 - **Virtual displays** — create virtual monitors with custom resolutions and device presets (iPhone, iPad, Mac, TV)
 - **Set main display** — change your primary monitor from the menu bar
 - **HiDPI support** — create Retina virtual displays
-- **Sleep/Wake safe** — automatically handles display state across sleep cycles
+- **Sleep and wake** — after the Mac wakes, the app re-applies your choices
 - **ColorSync fix** — prevents the colorsync deadlock with identical monitors (macOS Sequoia bug) and gives virtual displays a stable identity so they don't leak ICC profiles or keep colorsyncd busy
 - **Automation** — `simpledisplay://` URL scheme and `simpledisplayctl` CLI for scripts, Shortcuts, and SSH
 - **Lightweight** — lives in the menu bar, under 2 MB to download, no background processes
