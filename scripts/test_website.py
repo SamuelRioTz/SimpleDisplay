@@ -20,6 +20,7 @@ BASE_URL = "https://simpledisplay.app"
 TRANSLATED = ("es", "de")
 HOMES = ("/", "/es/", "/de/")
 GUIDE = "/turn-off-macbook-screen"
+COMPARISON = "/free-betterdisplay-alternative"
 NOT_FOUND = "/404"
 SITEMAP = "{http://www.sitemaps.org/schemas/sitemap/0.9}"
 STAYS_ON = {
@@ -295,7 +296,7 @@ class PagesTest(unittest.TestCase):
     def test_only_script_is_the_analytics_beacon_at_the_end_of_the_body(self):
         beacon = (ROOT / "website-src" / "partials" / "scripts.html").read_text(encoding="utf-8").strip()
         self.assertIn("static.cloudflareinsights.com/beacon.min.js", beacon)
-        self.assertLessEqual({*HOMES, GUIDE, NOT_FOUND}, set(self.pages))
+        self.assertLessEqual({*HOMES, GUIDE, COMPARISON, NOT_FOUND}, set(self.pages))
         for url in self.pages:
             with self.subTest(url):
                 text = file_of(url).read_text(encoding="utf-8")
@@ -355,6 +356,30 @@ class PagesTest(unittest.TestCase):
                 for number in range(1, 8):
                     self.assertIn(f"<h3>{html.escape(texts[f'faq_q{number}'])}</h3>", text)
                     self.assertIn(f"<p>{html.escape(texts[f'faq_a{number}'])}</p>", text)
+
+
+class ComparisonTest(unittest.TestCase):
+    SOURCES = (
+        "https://betterdisplay.pro/guide/licensing/free-and-pro-features/",
+        "https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0",
+    )
+
+    def setUp(self):
+        self.text = file_of(COMPARISON).read_text(encoding="utf-8")
+
+    def test_every_table_row_has_both_sources_and_the_date(self):
+        body = self.text.split("<tbody>")[1].split("</tbody>")[0]
+        rows = re.findall(r"<tr>.*?</tr>", body, re.DOTALL)
+        self.assertTrue(rows)
+        for row in rows:
+            with self.subTest(row):
+                for source in self.SOURCES:
+                    self.assertIn(f'href="{source}"', row)
+                self.assertIn("checked&nbsp;2026-12-31", row)
+
+    def test_says_betterdisplay_covers_more_and_when_to_choose_it(self):
+        self.assertIn("the free part of BetterDisplay covers much more than SimpleDisplay does", self.text)
+        self.assertIn("<h2>When BetterDisplay is the better choice</h2>", self.text)
 
 
 if __name__ == "__main__":

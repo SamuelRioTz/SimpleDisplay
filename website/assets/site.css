@@ -205,6 +205,11 @@ nav .container { display: flex; align-items: center; justify-content: space-betw
 .article strong { color: var(--text); }
 .article a:not(.btn) { color: var(--blue); }
 .article .code-block { margin: 12px 0 0; overflow-wrap: anywhere; }
+.article .compare { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 0 0 16px; font-size: 14px; }
+.compare th, .compare td { border: 1px solid var(--border); padding: 8px; text-align: left; vertical-align: top; overflow-wrap: break-word; }
+.compare th:first-child { width: 44%; }
+.compare td { color: var(--muted); }
+.compare .source { display: block; margin-top: 4px; font-size: 11px; font-weight: 400; color: var(--muted); }
 
 /* Footer */
 footer { border-top: 1px solid var(--border); padding: 32px 0; text-align: center; }
@@ -279,4 +284,6 @@ footer a { color: var(--blue); text-decoration: none; }
     .nav-links .lang-btn { padding: 3px 6px; }
     .nav-github-label { display: none; }
     .nav-github { padding: 7px 9px; }
+    .compare th, .compare td { padding: 6px 3px; font-size: 11px; }
+    .compare thead th { font-size: 10px; }
 }

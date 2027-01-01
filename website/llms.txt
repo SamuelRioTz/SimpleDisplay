@@ -8,6 +8,7 @@
 - [Español](https://simpledisplay.app/es/): the same page in Spanish
 - [Deutsch](https://simpledisplay.app/de/): the same page in German
 - [Turn off the MacBook screen with an external monitor](https://simpledisplay.app/turn-off-macbook-screen): steps, how to get it back, sleep and restart
+- [Free BetterDisplay alternative for macOS](https://simpledisplay.app/free-betterdisplay-alternative): feature comparison, and when BetterDisplay is the better choice
 
 ## Project
 

@@ -29,6 +29,7 @@ class Page(NamedTuple):
 PAGES = (
     Page("home.html", "index.html", ("en", "es", "de")),
     Page("turn-off-macbook-screen.html", "turn-off-macbook-screen.html", ("en",)),
+    Page("free-betterdisplay-alternative.html", "free-betterdisplay-alternative.html", ("en",)),
     Page("404.html", "404.html", ("en",), indexed=False),
 )
 

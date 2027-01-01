@@ -123,6 +123,7 @@
   "community_contact": "Contact",
   "footer": "© 2026 SimpleDisplay · Licensed under <a href=\"https://github.com/SamuelRioTz/SimpleDisplay/blob/main/LICENSE\">GPL-3.0</a> · <a href=\"mailto:info@simpledisplay.app\">info@simpledisplay.app</a> · Made for macOS",
   "footer_guide": "Turn off the MacBook screen",
+  "footer_compare": "Free BetterDisplay alternative",
   "meta_title": "SimpleDisplay: turn off a Mac screen, add virtual displays",
   "meta_description": "Turn off a Mac screen without unplugging it and add virtual displays. A free, open-source menu bar app for macOS 14+, signed and notarized by Apple.",
   "og_image_alt": "SimpleDisplay logo",

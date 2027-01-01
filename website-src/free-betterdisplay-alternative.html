@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free BetterDisplay alternative for macOS: SimpleDisplay</title>
+    <meta name="description" content="Turn Mac displays off and create virtual ones with a free GPL-3.0 app. See what SimpleDisplay does, and what BetterDisplay does that it does not.">
+    <link rel="canonical" href="{{page_url}}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{page_url}}">
+    <meta property="og:locale" content="{{og_locale}}">
+    <meta property="og:site_name" content="SimpleDisplay">
+    <meta property="og:title" content="Free BetterDisplay alternative for macOS: SimpleDisplay">
+    <meta property="og:description" content="Turn Mac displays off and create virtual ones with a free GPL-3.0 app. See what SimpleDisplay does, and what BetterDisplay does that it does not.">
+    <meta property="og:image" content="https://simpledisplay.app/assets/logo.png">
+    <meta property="og:image:alt" content="{{og_image_alt}}">
+    <meta name="twitter:card" content="summary">
+{{> head-assets}}
+</head>
+<body>
+
+{{> nav}}
+
+<main class="container article">
+    <h1>Free BetterDisplay alternative for macOS</h1>
+    <p>SimpleDisplay is a free, open-source menu bar app that turns Mac displays off and creates virtual ones. It is not a full replacement for BetterDisplay: the free part of BetterDisplay covers much more than SimpleDisplay does.</p>
+
+    <h2>Feature comparison</h2>
+    <table class="compare">
+        <thead>
+            <tr>
+                <th scope="col">Feature</th>
+                <th scope="col">BetterDisplay</th>
+                <th scope="col">SimpleDisplay</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <th scope="row">Disconnect and reconnect displays
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Pro</td>
+                <td>Free</td>
+            </tr>
+            <tr>
+                <th scope="row">Virtual screens from pre-configured settings
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Free</td>
+                <td>Free</td>
+            </tr>
+            <tr>
+                <th scope="row">Custom virtual screen configurations
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Pro</td>
+                <td>Free</td>
+            </tr>
+            <tr>
+                <th scope="row">HDR and high-refresh-rate virtual screens
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Pro, on compatible Macs</td>
+                <td>Up to 240&nbsp;Hz, no HDR</td>
+            </tr>
+            <tr>
+                <th scope="row">Display mode and refresh rate selector
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Free</td>
+                <td>Free</td>
+            </tr>
+            <tr>
+                <th scope="row">Command-line interface and URL scheme
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Free; actions that control Pro features need Pro</td>
+                <td>Free</td>
+            </tr>
+            <tr>
+                <th scope="row">Flexible HiDPI scaling
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Pro</td>
+                <td>No</td>
+            </tr>
+            <tr>
+                <th scope="row">XDR/HDR brightness upscaling
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Pro</td>
+                <td>No</td>
+            </tr>
+            <tr>
+                <th scope="row">Picture-in-picture
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Pro</td>
+                <td>No</td>
+            </tr>
+            <tr>
+                <th scope="row">EDID overrides
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Pro</td>
+                <td>No</td>
+            </tr>
+            <tr>
+                <th scope="row">DDC brightness, contrast and volume
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Free</td>
+                <td>No</td>
+            </tr>
+            <tr>
+                <th scope="row">Open source
+                    <span class="source"><a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">BetterDisplay guide</a> · <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">SimpleDisplay v1.7.0 source</a> · checked&nbsp;2026-12-31</span></th>
+                <td>Not listed as open source</td>
+                <td>Yes, GPL-3.0</td>
+            </tr>
+        </tbody>
+    </table>
+    <p>For BetterDisplay, <strong>Free</strong> means available without Pro, including after the trial ends, and <strong>Pro</strong> means available during the trial and requiring Pro afterwards. Its guide also says that use is subject to the license terms: business users must purchase Pro after the trial. What is available depends on your Mac, macOS version, display and connection.</p>
+
+    <h2>When BetterDisplay is the better choice</h2>
+    <p>Choose BetterDisplay if you need any of these, which SimpleDisplay does not do:</p>
+    <ul>
+        <li>Brightness, contrast or volume of an external monitor over DDC (free, if your display and connection support it).</li>
+        <li>Flexible HiDPI scaling (Pro).</li>
+        <li>XDR/HDR brightness upscaling (Pro).</li>
+        <li>HDR virtual screens (Pro).</li>
+        <li>Picture-in-picture (Pro).</li>
+        <li>EDID overrides (Pro).</li>
+    </ul>
+    <p>The table is a selection: the BetterDisplay guide lists many more features.</p>
+
+    <h2>Sources and date</h2>
+    <p>BetterDisplay: its guide, <a href="https://betterdisplay.pro/guide/licensing/free-and-pro-features/">Free and Pro features</a>. SimpleDisplay: the <a href="https://github.com/SamuelRioTz/SimpleDisplay/tree/v1.7.0">source code of version 1.7.0</a>; a "No" means the feature is not in that code. Both checked on 2026-12-31. Either app may have changed since.</p>
+
+    <h2>Download</h2>
+    <p><a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary">Download for Mac</a></p>
+    <p>SimpleDisplay needs macOS 14 Sonoma or later. Turning a display off needs another one to stay on, real or virtual. It uses private Apple APIs, so a future macOS may break it. Signed and notarized by Apple. <a href="https://github.com/SamuelRioTz/SimpleDisplay">Source code on GitHub</a> (GPL-3.0).</p>
+</main>
+
+{{> footer}}
+
+{{> scripts}}
+</body>
+</html>

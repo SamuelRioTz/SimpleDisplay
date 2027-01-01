@@ -123,6 +123,7 @@
   "community_contact": "Contacto",
   "footer": "© 2026 SimpleDisplay · Licenciado bajo <a href=\"https://github.com/SamuelRioTz/SimpleDisplay/blob/main/LICENSE\">GPL-3.0</a> · <a href=\"mailto:info@simpledisplay.app\">info@simpledisplay.app</a> · Hecho para macOS",
   "footer_guide": "Apagar la pantalla del MacBook (en inglés)",
+  "footer_compare": "Alternativa gratuita a BetterDisplay (en inglés)",
   "meta_title": "SimpleDisplay: apaga pantallas del Mac y añade virtuales",
   "meta_description": "Apaga una pantalla del Mac sin desenchufarla y añade pantallas virtuales. App de barra de menú gratuita y de código abierto para macOS 14 o posterior.",
   "og_image_alt": "Logotipo de SimpleDisplay",
