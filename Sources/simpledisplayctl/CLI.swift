@@ -160,7 +160,8 @@ private func printUsage() {
       disable      --id N | --name S [--headless]
                    Turn a display off (it goes dark and leaves the desktop).
                    If it is the last visible display the app turns it back on
-                   after 15 s unless someone confirms; --headless confirms now.
+                   after 15 s unless someone confirms; --headless skips that
+                   countdown, but only when enabled in the app's Settings.
       mirror       --id N | --name S        Mirror a physical display onto the main one.
       unmirror     --id N | --name S        Stop mirroring it.
       mode         --id N | --name S --width N --height N [--hidpi | --no-hidpi] [--refresh N]

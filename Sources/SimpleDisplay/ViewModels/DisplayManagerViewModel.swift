@@ -70,6 +70,18 @@ final class DisplayManagerViewModel {
     /// re-enableable rather than letting it silently disappear.
     private var disabledGhosts: [String: DisplayInfo] = [:]
 
+    /// Opt-in switch for `headless=true` arriving over the `simpledisplay://`
+    /// URL scheme. A URL command is unauthenticated — any local process or web
+    /// page can send one — so by default it may not turn off the last visible
+    /// display without the revert countdown. Users who drive this Mac from a
+    /// remote session can enable it in Settings, accepting that trade-off.
+    static let allowHeadlessURLDisableKey = "com.simpledisplay.allowHeadlessURLDisable"
+
+    var allowHeadlessURLDisable: Bool {
+        get { UserDefaults.standard.bool(forKey: Self.allowHeadlessURLDisableKey) }
+        set { UserDefaults.standard.set(newValue, forKey: Self.allowHeadlessURLDisableKey) }
+    }
+
     /// Countdown shown after the last visible display was turned off.
     var headlessPending: HeadlessPending?
     private var headlessTask: Task<Void, Never>?
@@ -880,8 +892,14 @@ final class DisplayManagerViewModel {
                 errorMessage = "No display matches \(String(describing: target))"
                 return
             }
+            // `headless` reaches us through an unauthenticated URL, so honour
+            // it only when the user has explicitly allowed it in Settings.
+            // Otherwise the last visible display keeps the 15 s revert
+            // countdown, so a drive-by `simpledisplay://disable?...&headless=true`
+            // cannot black out the only screen.
+            let confirmedHeadless = headless && allowHeadlessURLDisable
             if display.isActive != enabled {
-                toggleDisplay(display, headless: headless)
+                toggleDisplay(display, headless: confirmedHeadless)
             }
 
         case .setMirrored(let target, let mirrored):
