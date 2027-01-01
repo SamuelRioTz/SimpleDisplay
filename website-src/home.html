@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{meta_title}}</title>
+    <meta name="description" content="{{meta_description}}">
+    <link rel="canonical" href="{{page_url}}">
+{{{alternate_links}}}
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{page_url}}">
+    <meta property="og:locale" content="{{og_locale}}">
+    <meta property="og:site_name" content="SimpleDisplay">
+    <meta property="og:title" content="{{meta_title}}">
+    <meta property="og:description" content="{{meta_description}}">
+    <meta property="og:image" content="https://simpledisplay.app/assets/logo.png">
+    <meta property="og:image:width" content="512">
+    <meta property="og:image:height" content="512">
+    <meta property="og:image:alt" content="{{og_image_alt}}">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{meta_title}}">
+    <meta name="twitter:description" content="{{meta_description}}">
+    <meta name="twitter:image" content="https://simpledisplay.app/assets/logo.png">
+    <script type="application/ld+json">{{{structured_data}}}</script>
+{{> head-assets}}
+</head>
+<body>
+
+{{> nav}}
+
+<section class="hero">
+    <div class="container">
+        <div class="hero-badge">{{hero_badge}}</div>
+        <h1 style="text-wrap:balance;"><span>{{hero_title_1}}</span><br><span class="grad">{{hero_title_2}}</span></h1>
+        <p>{{hero_subtitle}}</p>
+        <div class="hero-cta">
+            <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary">
+                <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                <span>{{hero_download}}</span>
+            </a>
+            <a href="https://github.com/SamuelRioTz/SimpleDisplay" class="btn btn-outline">
+                <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                <span>{{hero_source}}</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="stats">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat">
+                <div class="stat-value">{{stat_size}}</div>
+                <div class="stat-label">{{stat_size_label}}</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">{{stat_license}}</div>
+                <div class="stat-label">{{stat_license_label}}</div>
+            </div>
+            <div class="stat">
+                <div class="stat-value">{{stat_universal}}</div>
+                <div class="stat-label">{{stat_universal_label}}</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="features">
+    <div class="container">
+        <div class="section-label">{{features_label}}</div>
+        <h2 class="section-title">{{features_title}}</h2>
+        <p class="section-desc">{{features_desc}}</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 12l2 2 4-4"/></svg>
+                </div>
+                <h3>{{feat_toggle_title}}</h3>
+                <p>{{feat_toggle_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </div>
+                <h3>{{feat_virtual_title}}</h3>
+                <p>{{feat_virtual_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>
+                </div>
+                <h3>{{feat_main_title}}</h3>
+                <p>{{feat_main_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:rgba(108,92,231,0.1);color:var(--purple);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <h3>{{feat_hidpi_title}}</h3>
+                <p>{{feat_hidpi_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:rgba(0,184,148,0.1);color:var(--green);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 6v6l4 2"/></svg>
+                </div>
+                <h3>{{feat_sleep_title}}</h3>
+                <p>{{feat_sleep_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon" style="background:rgba(0,184,148,0.1);color:var(--green);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h3>{{feat_color_title}}</h3>
+                <p>{{feat_color_desc}}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="safety">
+    <div class="container">
+        <div class="section-label">{{safety_label}}</div>
+        <h2 class="section-title">{{safety_title}}</h2>
+        <p class="section-desc">{{safety_desc}}</p>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>{{safety_signed_title}}</h3>
+                <p>{{safety_signed_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{safety_source_title}}</h3>
+                <p>{{{safety_source_desc}}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{safety_network_title}}</h3>
+                <p>{{safety_network_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{safety_private_title}}</h3>
+                <p>{{safety_private_desc}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{safety_recovery_title}}</h3>
+                <p>{{safety_recovery_desc}}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="vd" id="virtual-displays">
+    <div class="container">
+        <div class="vd-grid">
+            <div class="vd-content">
+                <div class="section-label" style="text-align:left;">{{vd_label}}</div>
+                <h2><span>{{vd_title_1}}</span><span class="grad">{{vd_title_2}}</span></h2>
+                <p>{{vd_desc}}</p>
+                <div class="vd-usecases">
+                    <div class="vd-usecase">
+                        <h4>{{vd_remote_title}}</h4>
+                        <p>{{{vd_remote_desc}}}</p>
+                    </div>
+                    <div class="vd-usecase">
+                        <h4>{{vd_headless_title}}</h4>
+                        <p>{{vd_headless_desc}}</p>
+                    </div>
+                    <div class="vd-usecase">
+                        <h4>{{vd_responsive_title}}</h4>
+                        <p>{{vd_responsive_desc}}</p>
+                    </div>
+                    <div class="vd-usecase">
+                        <h4>{{vd_hidden_title}}</h4>
+                        <p>{{vd_hidden_desc}}</p>
+                    </div>
+                </div>
+                <div class="preset-grid">
+                    <span class="preset-tag">iPhone</span>
+                    <span class="preset-tag">iPad</span>
+                    <span class="preset-tag">MacBook</span>
+                    <span class="preset-tag">1080p</span>
+                    <span class="preset-tag">4K</span>
+                    <span class="preset-tag">Ultrawide</span>
+                    <span class="preset-tag">{{preset_custom}}</span>
+                </div>
+            </div>
+            <div>
+                <div class="terminal">
+                    <div class="terminal-bar">
+                        <div class="terminal-dot"></div>
+                        <div class="terminal-dot"></div>
+                        <div class="terminal-dot"></div>
+                    </div>
+                    <div class="terminal-body">
+                        <span style="color:var(--green)">&#10003;</span> <span style="color:var(--text)">Created "iPad Pro 11"</span> <span style="color:var(--blue)">2420&times;1668 @ 120Hz</span><br>
+                        <span style="color:var(--green)">&#10003;</span> <span style="color:var(--text)">Reconfigured to</span> <span style="color:var(--blue)">2732&times;2048 @ 120Hz</span><br><br>
+                        <span style="color:var(--text)">Displays:</span><br>
+                        <span style="color:var(--green)">&nbsp;&nbsp;&#9679;</span> Mi Monitor &nbsp;&nbsp;&nbsp;3440&times;1440 &nbsp;<span style="color:var(--blue)">main</span><br>
+                        <span style="color:var(--muted)">&nbsp;&nbsp;&#9675;</span> J560T09 (1) &nbsp;<span style="color:var(--muted)">disabled</span><br>
+                        <span style="color:var(--green)">&nbsp;&nbsp;&#9679;</span> iPad Pro 11" &nbsp;2732&times;2048 &nbsp;<span style="color:var(--purple)">virtual</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how" id="how-it-works">
+    <div class="container">
+        <div class="how-grid">
+            <div class="how-content">
+                <div class="section-label" style="text-align:left;">{{how_label}}</div>
+                <h2><span>{{how_title_1}}</span><span class="grad">{{how_title_2}}</span></h2>
+                <p>{{how_desc}}</p>
+                <div class="how-detail">
+                    <h4>{{how_virtual_title}}</h4>
+                    <p>{{{how_virtual_desc}}}</p>
+                </div>
+                <div class="how-detail">
+                    <h4>{{how_disable_title}}</h4>
+                    <p>{{{how_disable_desc}}}</p>
+                </div>
+                <div class="how-detail">
+                    <h4>{{how_why_title}}</h4>
+                    <p>{{how_why_desc}}</p>
+                </div>
+            </div>
+            <div>
+                <div class="terminal">
+                    <div class="terminal-bar">
+                        <div class="terminal-dot"></div>
+                        <div class="terminal-dot"></div>
+                        <div class="terminal-dot"></div>
+                    </div>
+                    <div class="terminal-body">
+                        <span style="color:#555570">// Virtual display creation</span><br>
+                        <span style="color:var(--purple)">let</span> <span style="color:var(--text)">desc</span> = <span style="color:var(--blue)">CGVirtualDisplayDescriptor</span>()<br>
+                        <span style="color:var(--text)">desc</span>.<span style="color:var(--text)">name</span> = <span style="color:var(--green)">"iPad Pro 11"</span><br><br>
+                        <span style="color:#555570">// Real display disable</span><br>
+                        <span style="color:var(--blue)">CGSConfigureDisplayEnabled</span>(<br>
+                        &nbsp;&nbsp;<span style="color:var(--text)">config</span>, <span style="color:var(--text)">displayID</span>, <span style="color:var(--purple)">false</span><br>
+                        )
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="how" id="automation">
+    <div class="container">
+        <div class="how-grid">
+            <div class="how-content">
+                <div class="section-label" style="text-align:left;">{{auto_label}}</div>
+                <h2><span>{{auto_title_1}}</span><span class="grad">{{auto_title_2}}</span></h2>
+                <p>{{auto_desc}}</p>
+                <div class="how-detail">
+                    <h4>{{auto_cli_title}}</h4>
+                    <p>{{auto_cli_desc}}</p>
+                </div>
+                <div class="how-detail">
+                    <h4>{{auto_url_title}}</h4>
+                    <p>{{auto_url_desc}}</p>
+                </div>
+                <div class="how-detail">
+                    <h4>{{auto_ssh_title}}</h4>
+                    <p>{{auto_ssh_desc}}</p>
+                </div>
+                <a href="https://github.com/SamuelRioTz/SimpleDisplay#automation" class="btn btn-outline" style="margin-top:8px;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                    <span>{{auto_readme_btn}}</span>
+                </a>
+            </div>
+            <div>
+                <div class="terminal">
+                    <div class="terminal-bar">
+                        <div class="terminal-dot"></div>
+                        <div class="terminal-dot"></div>
+                        <div class="terminal-dot"></div>
+                    </div>
+                    <div class="terminal-body">
+                        <span style="color:#555570"># virtual displays by name or id; turn displays off, on or into a mirror</span><br>
+                        <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl create</span> --width 2732 --height 2048 --name <span style="color:var(--green)">"iPad Pro"</span> --hidpi<br>
+                        <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl reconfigure</span> --id 3 --width 1600 --height 1200<br>
+                        <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl remove</span> --name <span style="color:var(--green)">"iPad Pro"</span><br>
+                        <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl mirror</span> --name <span style="color:var(--green)">"DELL U2723QE"</span> <span style="color:#555570"># physical display &rarr; mirror of main</span><br>
+                        <span style="color:var(--muted)">$</span> <span style="color:var(--text)">simpledisplayctl disable</span> --id 2 --headless <span style="color:#555570"># off, confirmed up front</span><br><br>
+                        <span style="color:#555570"># the same actions as URLs, from anything that can open one</span><br>
+                        <span style="color:var(--muted)">$</span> <span style="color:var(--text)">open</span> <span style="color:var(--blue)">"simpledisplay://disable?name=J560T09"</span><br>
+                        <span style="color:var(--muted)">$</span> <span style="color:var(--text)">open</span> <span style="color:var(--blue)">"simpledisplay://status"</span> <span style="color:#555570"># &rarr; /tmp/simpledisplay-status.json</span><br><br>
+                        <span style="color:#555570"># drive another Mac over SSH</span><br>
+                        <span style="color:var(--muted)">$</span> <span style="color:var(--text)">ssh</span> user@mac <span style="color:var(--green)">"simpledisplayctl create --width 1920 --height 1080 --name Remote"</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<section class="get-started" id="get-started">
+    <div class="container">
+        <div class="section-label">{{start_label}}</div>
+        <h2 class="section-title">{{start_title}}</h2>
+        <p class="section-desc">{{start_desc}}</p>
+        <div class="get-started-grid">
+            <div class="start-card primary">
+                <div class="tag"><span class="dot"></span> <span>{{start_recommended}}</span></div>
+                <h3>{{start_download_title}}</h3>
+                <p>{{start_download_desc}}</p>
+                <div style="background:#0D0D14;border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;">
+                    <p style="font-size:13px;font-weight:600;color:var(--text);margin-bottom:8px;">{{start_first_launch}}</p>
+                    <p style="font-size:12px;color:var(--muted);margin-bottom:12px;line-height:1.6;">{{{start_first_launch_desc}}}</p>
+                </div>
+                <p style="flex:0;font-size:12px;margin-bottom:16px;">{{recovery_note}}</p>
+                <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary" style="justify-content:center;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                    <span>{{start_download_btn}}</span>
+                </a>
+                <p style="flex:0;margin:16px 0 8px;">{{start_brew_label}}</p>
+                <div class="code-block" style="margin-bottom:0;"><span class="cmd">brew install --cask SamuelRioTz/tap/simpledisplay</span></div>
+            </div>
+            <div class="start-card">
+                <div class="tag" style="color:var(--purple);"><span class="dot" style="background:var(--purple);"></span> <span>{{start_dev}}</span></div>
+                <h3>{{start_build_title}}</h3>
+                <p>{{start_build_desc}}</p>
+                <div class="code-block">
+                    <span class="comment"># clone &amp; build</span><br>
+                    <span class="cmd">git clone https://github.com/SamuelRioTz/SimpleDisplay.git</span><br>
+                    <span class="cmd">cd SimpleDisplay</span><br>
+                    <span class="cmd">make dmg</span><br><br>
+                    <span class="comment"># run</span><br>
+                    <span class="cmd">open .build/SimpleDisplay.app</span><br><br>
+                    <span class="comment"># optional: install the CLI</span><br>
+                    <span class="cmd">make cli-install</span>
+                </div>
+                <a href="https://github.com/SamuelRioTz/SimpleDisplay" class="btn btn-outline" style="justify-content:center;">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span>{{start_github_btn}}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="features" id="faq">
+    <div class="container">
+        <div class="section-label">{{faq_label}}</div>
+        <h2 class="section-title" style="margin-bottom:48px;">{{faq_title}}</h2>
+        <div class="feature-grid">
+            <div class="feature-card">
+                <h3>{{faq_q1}}</h3>
+                <p>{{faq_a1}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{faq_q2}}</h3>
+                <p>{{faq_a2}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{faq_q3}}</h3>
+                <p>{{faq_a3}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{faq_q4}}</h3>
+                <p>{{faq_a4}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{faq_q5}}</h3>
+                <p>{{faq_a5}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{faq_q6}}</h3>
+                <p>{{faq_a6}}</p>
+            </div>
+            <div class="feature-card">
+                <h3>{{faq_q7}}</h3>
+                <p>{{faq_a7}}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="limitations">
+    <div class="container">
+        <div class="section-label">{{lim_label}}</div>
+        <h2 class="section-title">{{lim_title}}</h2>
+        <p class="section-desc">{{lim_desc}}</p>
+        <div class="limitations-grid">
+            <div class="limitation-item">
+                <svg class="lim-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                <p>{{lim_1}}</p>
+            </div>
+            <div class="limitation-item">
+                <svg class="lim-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                <p>{{lim_2}}</p>
+            </div>
+            <div class="limitation-item">
+                <svg class="lim-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                <p>{{lim_3}}</p>
+            </div>
+            <div class="limitation-item">
+                <svg class="lim-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                <p>{{{lim_4}}}</p>
+            </div>
+            <div class="limitation-item">
+                <svg class="lim-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                <p>{{lim_5}}</p>
+            </div>
+            <div class="limitation-item">
+                <svg class="lim-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                <p>{{lim_6}}</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="community">
+    <div class="container">
+        <div class="community-card">
+            <div class="license-badge">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                GPL-3.0
+            </div>
+            <h2>{{community_title}}</h2>
+            <p>{{{community_desc}}}</p>
+            <div class="community-links">
+                <a href="https://github.com/SamuelRioTz/SimpleDisplay" class="btn btn-outline">
+                    <svg class="icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+                    <span>{{community_source}}</span>
+                </a>
+                <a href="https://github.com/SamuelRioTz/SimpleDisplay/issues" class="btn btn-outline">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+                    <span>{{community_issues}}</span>
+                </a>
+                <a href="https://github.com/SamuelRioTz/SimpleDisplay/blob/main/CONTRIBUTING.md" class="btn btn-outline">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M23 11h-6"/></svg>
+                    <span>{{community_contribute}}</span>
+                </a>
+                <a href="mailto:info@simpledisplay.app" class="btn btn-outline">
+                    <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16v16H4z"/><path d="M22 6l-10 7L2 6"/></svg>
+                    <span>{{community_contact}}</span>
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+{{> footer}}
+
+{{> scripts}}
+</body>
+</html>

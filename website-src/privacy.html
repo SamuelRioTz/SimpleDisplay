@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{privacy_meta_title}}</title>
+    <meta name="description" content="{{privacy_meta_description}}">
+    <link rel="canonical" href="{{page_url}}">
+{{{alternate_links}}}
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{page_url}}">
+    <meta property="og:locale" content="{{og_locale}}">
+    <meta property="og:site_name" content="SimpleDisplay">
+    <meta property="og:title" content="{{privacy_meta_title}}">
+    <meta property="og:description" content="{{privacy_meta_description}}">
+    <meta property="og:image" content="https://simpledisplay.app/assets/logo.png">
+    <meta property="og:image:alt" content="{{og_image_alt}}">
+    <meta name="twitter:card" content="summary">
+{{> head-assets}}
+</head>
+<body>
+
+{{> nav}}
+
+<main class="container article">
+    <h1>{{privacy_title}}</h1>
+    <p>{{privacy_intro}}</p>
+    <p>{{privacy_updated}}</p>
+
+    <h2>{{privacy_app_title}}</h2>
+    <ul>
+        <li>{{privacy_app_network}}</li>
+        <li>{{privacy_app_settings}}</li>
+        <li>{{{privacy_app_status}}}</li>
+        <li>{{privacy_app_links}}</li>
+    </ul>
+
+    <h2>{{privacy_web_title}}</h2>
+    <p>{{privacy_web_analytics}}</p>
+    <p>{{{privacy_web_measures}}}</p>
+    <p>{{{privacy_web_hosting}}}</p>
+
+    <h2>{{privacy_github_title}}</h2>
+    <p>{{{privacy_github}}}</p>
+
+    <h2>{{privacy_contact_title}}</h2>
+    <p>{{{privacy_contact}}}</p>
+</main>
+
+{{> footer}}
+
+{{> scripts}}
+</body>
+</html>

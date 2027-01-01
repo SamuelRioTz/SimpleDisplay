@@ -5,8 +5,16 @@
 <h1 align="center">SimpleDisplay</h1>
 
 <p align="center">
-  A lightweight macOS menu bar app for managing displays and creating virtual monitors.
+  Free, open-source macOS menu bar app to turn off a Mac screen without unplugging it and to add virtual displays.
+  Keep at least one display on, real or virtual. Requires macOS 14 or later.
 </p>
+
+<p align="center">
+  <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg"><strong>Download SimpleDisplay.dmg</strong></a> (signed and notarized) &middot;
+  <a href="https://simpledisplay.app">simpledisplay.app</a>
+</p>
+
+Turning displays off can leave you without a picture. Turning off the last screen you can see from the menu starts a 15-second countdown that turns it back on unless you click **Keep off**. After that, logging out or restarting brings it back, but SimpleDisplay applies your choice again when it opens. Provided as is, without warranty (GPL-3.0).
 
 <p align="center">
   <a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest"><img src="https://img.shields.io/github/v/release/SamuelRioTz/SimpleDisplay?sort=semver" alt="Latest Release"></a>
@@ -17,6 +25,20 @@
 
 ---
 
+## Free way to turn off your MacBook screen
+
+SimpleDisplay turns off the MacBook screen without closing the lid, as long as another display, real or virtual, stays on: flip its toggle in the menu bar.
+Your only display cannot be turned off; add a virtual one and it can, guarded by a 15 s countdown that turns it back on unless you click **Keep off**.
+
+To get the screen back, flip its toggle again, or log out or restart (see below for what happens when the app launches again).
+
+## Before you install it
+
+- Signed with a Developer ID and notarized
+- Open source, with no third-party dependencies, and the app makes no network requests
+- Uses private Apple APIs: it is not on the Mac App Store and a future macOS version may break it
+- Turning off your last visible screen starts the countdown; logout or restart brings every display back, and SimpleDisplay re-applies your saved choices when it launches (including a confirmed **Keep off**)
+
 ## Features
 
 - **Enable/Disable displays** — turn monitors off for real (they go dark and leave the desktop) and back on, without unplugging them
@@ -25,7 +47,7 @@
 - **Virtual displays** — create virtual monitors with custom resolutions and device presets (iPhone, iPad, Mac, TV)
 - **Set main display** — change your primary monitor from the menu bar
 - **HiDPI support** — create Retina virtual displays
-- **Sleep/Wake safe** — automatically handles display state across sleep cycles
+- **Sleep and wake** — after the Mac wakes, the app re-applies your choices
 - **ColorSync fix** — prevents the colorsync deadlock with identical monitors (macOS Sequoia bug) and gives virtual displays a stable identity so they don't leak ICC profiles or keep colorsyncd busy
 - **Automation** — `simpledisplay://` URL scheme and `simpledisplayctl` CLI for scripts, Shortcuts, and SSH
 - **Lightweight** — lives in the menu bar, under 2 MB to download, no background processes
@@ -36,9 +58,15 @@
 
 Download the latest DMG from [Releases](https://github.com/SamuelRioTz/SimpleDisplay/releases/latest), open it, and drag SimpleDisplay to Applications.
 
+### Homebrew
+
+```bash
+brew install --cask SamuelRioTz/tap/simpledisplay
+```
+
 ### First launch
 
-Since v1.6.1 the DMG is signed with a Developer ID and notarized by Apple, so it opens like any other app.
+Since v1.6.1 the DMG is signed with a Developer ID and notarized, so it opens like any other app.
 
 > Older builds (v1.6.0 and before) were only ad-hoc signed and macOS blocks them on first launch: open **System Settings → Privacy & Security**, find the message saying SimpleDisplay was blocked, and click **Open Anyway**. Once is enough.
 
@@ -160,3 +188,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for build instructions and guidelines.
 ## Acknowledgments
 
 Built with insights from the macOS display management community, including [BetterDisplay](https://github.com/waydabber/BetterDisplay), [DeskPad](https://github.com/Stengo/DeskPad), and [displayplacer](https://github.com/jakehilborn/displayplacer).
+
+## Trademarks
+
+Mac, MacBook, Mac mini and macOS are trademarks of Apple Inc. SimpleDisplay is not affiliated with Apple or with the makers of BetterDisplay.

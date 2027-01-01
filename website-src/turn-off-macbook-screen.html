@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="{{lang}}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turn off the MacBook screen with an external monitor</title>
+    <meta name="description" content="Switch off the built-in display without closing the lid. Free, open-source menu bar app for macOS 14+. Another display, real or virtual, stays on.">
+    <link rel="canonical" href="{{page_url}}">
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="{{page_url}}">
+    <meta property="og:locale" content="{{og_locale}}">
+    <meta property="og:site_name" content="SimpleDisplay">
+    <meta property="og:title" content="Turn off the MacBook screen with an external monitor">
+    <meta property="og:description" content="Switch off the built-in display without closing the lid. Free, open-source menu bar app for macOS 14+. Another display, real or virtual, stays on.">
+    <meta property="og:image" content="https://simpledisplay.app/assets/logo.png">
+    <meta property="og:image:alt" content="{{og_image_alt}}">
+    <meta name="twitter:card" content="summary">
+{{> head-assets}}
+</head>
+<body>
+
+{{> nav}}
+
+<main class="container article">
+    <h1>Turn off the MacBook screen with an external monitor</h1>
+    <p>SimpleDisplay switches off the built-in display while the lid stays open. It is a free, open-source menu bar app.</p>
+
+    <h2>Steps</h2>
+    <ol>
+        <li>Install SimpleDisplay: download the DMG, open it and drag the app to Applications.
+            <p><a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary">Download for Mac</a></p>
+            <p>Or install it with Homebrew:</p>
+            <div class="code-block"><span class="cmd">brew install --cask SamuelRioTz/tap/simpledisplay</span></div>
+        </li>
+        <li>Open SimpleDisplay and click its icon in the menu bar.</li>
+        <li>Find the row of the built-in display (it has a laptop icon) and <strong>turn its switch off</strong>. The screen goes dark and leaves the desktop, and the row is marked <strong>Disabled</strong>.</li>
+    </ol>
+
+    <h2>Turning it back on</h2>
+    <p>Open the menu on the external monitor and turn the same switch on. Quitting SimpleDisplay does not turn the screen back on, so switch it on first.</p>
+    <p>Turn the built-in display back on before you unplug the external monitor: SimpleDisplay does not do it for you at that moment. If the screen stays dark, plug the monitor back in and switch it on from the menu, or log out or restart.</p>
+
+    <h2>After sleep</h2>
+    <p>While SimpleDisplay is running, it checks again a few seconds after the Mac wakes: if macOS switched the built-in display back on, the app turns it off again. If no other physical screen is connected at that point, it turns the built-in display on instead, unless you had clicked <strong>Keep off</strong> (see below). This applies when the Mac itself sleeps, not when only the displays turn off.</p>
+
+    <h2>After logging out or restarting</h2>
+    <p>Logging out or restarting brings the built-in display back. SimpleDisplay applies your choice again the next time it opens, as long as another display is there. To have it open by itself, click the gear icon and turn on <strong>Launch at login</strong>.</p>
+
+    <h2>With no external monitor</h2>
+    <p>You cannot turn off your only display: its switch is greyed out. Create a virtual display first:</p>
+    <ol>
+        <li>Click <strong>Virtual Display</strong> in the menu and create one.</li>
+        <li>Turn off the built-in display. A 15-second countdown starts.</li>
+        <li>Click <strong>Keep off</strong> from somewhere you can still see the menu, such as a remote session. Otherwise the screen turns back on.</li>
+    </ol>
+    <p><strong>Warning:</strong> after <strong>Keep off</strong>, removing that virtual display or quitting SimpleDisplay does not turn the built-in display back on by itself. Switch it on first. If you are left with a dark screen, log out or restart the Mac. If the virtual display still exists and SimpleDisplay opens at login, it turns the built-in display off again.</p>
+
+    <h2>Requirements</h2>
+    <ul>
+        <li>macOS 14 Sonoma or later, Apple silicon or Intel.</li>
+        <li>Another display that stays on: an external monitor or a virtual display.</li>
+        <li>SimpleDisplay uses private Apple APIs, so a future macOS may break it.</li>
+    </ul>
+
+    <h2>Download</h2>
+    <p><a href="https://github.com/SamuelRioTz/SimpleDisplay/releases/latest/download/SimpleDisplay.dmg" class="btn btn-primary">Download for Mac</a></p>
+    <p>{{recovery_note}}</p>
+    <p>Signed with a Developer ID and notarized. <a href="https://github.com/SamuelRioTz/SimpleDisplay">Source code on GitHub</a> (GPL-3.0).</p>
+</main>
+
+{{> footer}}
+
+{{> scripts}}
+</body>
+</html>
