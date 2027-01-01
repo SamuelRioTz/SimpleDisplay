@@ -90,5 +90,9 @@
   "community_issues": "Reportar un problema",
   "community_contribute": "Contribuir",
   "community_contact": "Contacto",
-  "footer": "© 2026 SimpleDisplay · Licenciado bajo <a href=\"https://github.com/SamuelRioTz/SimpleDisplay/blob/main/LICENSE\">GPL-3.0</a> · <a href=\"mailto:info@simpledisplay.app\">info@simpledisplay.app</a> · Hecho para macOS"
+  "footer": "© 2026 SimpleDisplay · Licenciado bajo <a href=\"https://github.com/SamuelRioTz/SimpleDisplay/blob/main/LICENSE\">GPL-3.0</a> · <a href=\"mailto:info@simpledisplay.app\">info@simpledisplay.app</a> · Hecho para macOS",
+  "meta_title": "SimpleDisplay — Gestión de pantallas de código abierto para macOS",
+  "meta_description": "App gratuita y de código abierto para la barra de menú de macOS que gestiona pantallas y crea monitores virtuales. Menos de 2 MB de descarga y automatizable desde la terminal.",
+  "og_image_alt": "Logotipo de SimpleDisplay",
+  "preset_custom": "Personalizado"
 }
